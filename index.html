@@ -37,7 +37,8 @@ label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
 .logo{font-size:42px;text-align:center}
 .giris-kutu h1{text-align:center;font-size:22px;margin:8px 0 4px}
 .giris-kutu p.alt{text-align:center;color:var(--muted);font-size:13px;margin-bottom:10px}
-.giris-kutu .btn{width:100%;margin-top:20px;padding:12px}
+.giris-kutu #g-buton{width:100%;margin-top:20px;padding:12px}
+.giris-kutu .sira #g-goster{flex:0 0 auto;width:auto;margin:0;padding:0 14px}
 .uyari{background:#f59e0b22;border:1px solid var(--warn);color:#fcd34d;border-radius:8px;padding:12px;font-size:13px;margin-top:14px;line-height:1.5}
 
 /* Ana ekran */
@@ -109,7 +110,7 @@ dialog.genis{width:min(900px,96vw)}
 .toplamlar{margin-left:auto;max-width:320px;margin-top:12px}
 .toplamlar div{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted)}
 .toplamlar .genel{color:var(--text);font-weight:700;font-size:17px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
-@media (max-width:600px){.iki{grid-template-columns:1fr}}
+@media (max-width:600px){.iki{grid-template-columns:1fr}input,select,textarea{font-size:16px}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw}
 #toast.goster{opacity:1}
 #toast.hata{border-color:var(--err)}
