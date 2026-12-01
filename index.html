@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1424">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Kişisel Kasa</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --bg:#0b1424;--panel:#13203a;--panel2:#1a2b4b;--line:#26395f;
+  --text:#e8eef9;--muted:#8fa3c4;--accent:#3b82f6;--accent2:#60a5fa;
+  --ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+.gizli{display:none!important}
+.btn{background:var(--accent);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600;color:#fff;transition:.15s}
+.btn:hover{background:var(--accent2)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.ikincil{background:var(--panel2);border:1px solid var(--line)}
+.btn.ikincil:hover{border-color:var(--accent)}
+.btn.tehlike{background:transparent;border:1px solid var(--err);color:var(--err)}
+.btn.kucuk{padding:6px 10px;font-size:13px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+
+/* Giriş */
+#ekran-giris{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(circle at 30% 20%,#1d3a6e 0,transparent 50%),var(--bg)}
+.giris-kutu{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px 28px;box-shadow:0 20px 60px #0008}
+.logo{font-size:42px;text-align:center}
+.giris-kutu h1{text-align:center;font-size:22px;margin:8px 0 4px}
+.giris-kutu p.alt{text-align:center;color:var(--muted);font-size:13px;margin-bottom:10px}
+.giris-kutu .btn{width:100%;margin-top:20px;padding:12px}
+.uyari{background:#f59e0b22;border:1px solid var(--warn);color:#fcd34d;border-radius:8px;padding:12px;font-size:13px;margin-top:14px;line-height:1.5}
+
+/* Ana ekran */
+header{position:sticky;top:0;z-index:5;background:#0b1424ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ust{max-width:1000px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.ust .baslik{font-weight:700;font-size:17px;flex:1}
+.ust .eposta{color:var(--muted);font-size:13px}
+nav{max-width:1000px;margin:auto;display:flex;gap:4px;padding:0 12px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:600}
+nav button.aktif{color:var(--text);border-color:var(--accent)}
+main{max-width:1000px;margin:auto;padding:20px 16px 60px}
+.arac{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.arac input{flex:1;min-width:180px}
+.bilgi{color:var(--muted);font-size:13px}
+
+/* Kilit paneli */
+.kilit{max-width:420px;margin:40px auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+.kilit .ikon{font-size:40px}
+.kilit h2{margin:8px 0}
+.kilit p{color:var(--muted);font-size:14px;line-height:1.5}
+.kilit form{text-align:left}
+.kilit .btn{width:100%;margin-top:16px}
+
+/* Kartlar */
+.liste{display:grid;gap:10px}
+.kart{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;gap:14px;align-items:center}
+.kart .simge{width:40px;height:40px;border-radius:10px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.kart .icerik{flex:1;min-width:0}
+.kart .ad{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kart .detay{color:var(--muted);font-size:13px;margin-top:3px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kart .islemler{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.etiket{background:#3b82f622;color:var(--accent2);border-radius:20px;padding:2px 9px;font-size:12px}
+.gizli-sifre{font-family:ui-monospace,Consolas,monospace;letter-spacing:1px}
+.bos{text-align:center;color:var(--muted);padding:40px 10px;border:1px dashed var(--line);border-radius:var(--r)}
+
+/* Yükleme alanı */
+.surukle{border:2px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;color:var(--muted);margin-bottom:16px;cursor:pointer;transition:.15s}
+.surukle.ustunde,.surukle:hover{border-color:var(--accent);color:var(--text);background:#3b82f60d}
+.cubuk{height:6px;background:var(--panel2);border-radius:4px;overflow:hidden;margin-top:6px}
+.cubuk>div{height:100%;background:var(--accent);width:0}
+
+/* Diyalog */
+dialog{margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:24px;width:min(460px,94vw)}
+dialog::backdrop{background:#000a}
+dialog h3{margin-bottom:6px}
+.sira{display:flex;gap:8px}
+.sira input{flex:1}
+.alt-butonlar{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw}
+#toast.goster{opacity:1}
+#toast.hata{border-color:var(--err)}
+@media (max-width:600px){
+  .kart{flex-wrap:wrap}
+  .kart .islemler{width:100%;justify-content:flex-start}
+  .ust .eposta{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ GİRİŞ EKRANI ============ -->
+<section id="ekran-giris">
+  <form class="giris-kutu" id="form-giris" autocomplete="on">
+    <div class="logo">🔐</div>
+    <h1>Kişisel Kasa</h1>
+    <p class="alt">Devam etmek için giriş yap</p>
+    <label for="g-eposta">E-posta</label>
+    <input id="g-eposta" type="email" required autocomplete="username">
+    <label for="g-sifre">Şifre</label>
+    <input id="g-sifre" type="password" required autocomplete="current-password">
+    <button class="btn" type="submit" id="g-buton">Giriş Yap</button>
+    <div class="uyari gizli" id="ayar-uyari">
+      ⚠️ Site henüz Supabase'e bağlanmadı. <b>index.html</b> dosyasının içindeki
+      <b>AYAR</b> bölümüne Supabase proje adresini ve anahtarını yaz (KURULUM rehberi 4. adım).
+    </div>
+  </form>
+</section>
+
+<!-- ============ ANA EKRAN ============ -->
+<section id="ekran-ana" class="gizli">
+  <header>
+    <div class="ust">
+      <div class="baslik">🔐 Kişisel Kasa</div>
+      <span class="eposta" id="kullanici-eposta"></span>
+      <button class="btn ikincil kucuk" id="btn-cikis">Çıkış</button>
+    </div>
+    <nav>
+      <button data-sekme="sifreler" class="aktif">🔑 Şifreler</button>
+      <button data-sekme="dosyalar">📁 Dosyalar</button>
+      <button data-sekme="uygulamalar">📦 Uygulamalar</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ŞİFRELER -->
+    <div id="sekme-sifreler">
+      <div class="kilit" id="kasa-kilit">
+        <div class="ikon">🗝️</div>
+        <h2 id="kilit-baslik">Şifre kasası kilitli</h2>
+        <p id="kilit-aciklama">Ana şifreni girerek kasayı aç.</p>
+        <form id="form-kasa">
+          <label for="k-sifre">Ana şifre</label>
+          <input id="k-sifre" type="password" required autocomplete="off">
+          <div id="k-tekrar-alan" class="gizli">
+            <label for="k-tekrar">Ana şifre (tekrar)</label>
+            <input id="k-tekrar" type="password" autocomplete="off">
+          </div>
+          <button class="btn" type="submit" id="k-buton">Kasayı Aç</button>
+        </form>
+      </div>
+
+      <div id="kasa-acik" class="gizli">
+        <div class="arac">
+          <input id="sifre-ara" placeholder="🔍 Site, kullanıcı adı veya kategori ara...">
+          <button class="btn" id="btn-sifre-ekle">+ Yeni Şifre</button>
+          <button class="btn ikincil" id="btn-kilitle" title="Kasayı kilitle">🔒 Kilitle</button>
+        </div>
+        <div class="liste" id="sifre-listesi"></div>
+      </div>
+    </div>
+
+    <!-- DOSYALAR -->
+    <div id="sekme-dosyalar" class="gizli">
+      <div class="surukle" data-klasor="dosyalar">
+        📤 Dosyaları buraya sürükle ya da <b>tıklayıp seç</b><br>
+        <span class="bilgi">Tek dosya en fazla 50 MB</span>
+      </div>
+      <div class="arac"><input class="dosya-ara" data-klasor="dosyalar" placeholder="🔍 Dosya ara..."><span class="bilgi kullanim"></span></div>
+      <div class="liste" id="liste-dosyalar"></div>
+    </div>
+
+    <!-- UYGULAMALAR -->
+    <div id="sekme-uygulamalar" class="gizli">
+      <div class="surukle" data-klasor="uygulamalar">
+        📦 Kurulum dosyalarını (APK, EXE, ZIP, eklenti...) buraya sürükle ya da <b>tıklayıp seç</b><br>
+        <span class="bilgi">Tek dosya en fazla 50 MB</span>
+      </div>
+      <div class="arac"><input class="dosya-ara" data-klasor="uygulamalar" placeholder="🔍 Uygulama ara..."><span class="bilgi kullanim"></span></div>
+      <div class="liste" id="liste-uygulamalar"></div>
+    </div>
+  </main>
+</section>
+
+<input type="file" id="dosya-sec" multiple class="gizli">
+
+<!-- Şifre ekle/düzenle -->
+<dialog id="dlg-sifre">
+  <form id="form-sifre" method="dialog">
+    <h3 id="dlg-baslik">Yeni Şifre</h3>
+    <label>Site / Uygulama adı *</label>
+    <input id="s-site" required placeholder="ör. Instagram">
+    <label>Adres (isteğe bağlı)</label>
+    <input id="s-adres" placeholder="https://...">
+    <label>Kullanıcı adı / E-posta</label>
+    <input id="s-kullanici" autocomplete="off">
+    <label>Şifre *</label>
+    <div class="sira">
+      <input id="s-sifre" type="password" required autocomplete="new-password">
+      <button type="button" class="btn ikincil kucuk" id="s-goster">👁</button>
+      <button type="button" class="btn ikincil kucuk" id="s-uret" title="Güçlü şifre üret">🎲</button>
+    </div>
+    <label>Kategori</label>
+    <input id="s-kategori" list="kategori-liste" placeholder="ör. Sosyal medya, Banka, İş">
+    <datalist id="kategori-liste"></datalist>
+    <label>Not</label>
+    <textarea id="s-not" rows="2"></textarea>
+    <div class="alt-butonlar">
+      <button type="button" class="btn ikincil" id="s-iptal">Vazgeç</button>
+      <button type="submit" class="btn" id="s-kaydet">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+/* ================================================================
+   AYARLAR — Supabase projenin bilgilerini buraya yaz
+   (Supabase > Project Settings > API / API Keys)
+   ================================================================ */
+const AYAR = {
+  SUPABASE_URL: 'https://vuajjwwaloitbhggaaoe.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_4u6zEKLDbipEUuW5QAmTzg_rWTzV-Bj',  // herkese açık "publishable" anahtar (gizli değil)
+  OTOMATIK_KILIT_DK: 10,                    // bu kadar dakika işlem yapılmazsa şifre kasası kilitlenir
+  MAX_DOSYA_MB: 50,
+  KOTA_MB: 1024                             // ücretsiz plan: 1 GB
+};
+
+/* ---------------- Yardımcılar ---------------- */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const BUCKET = 'kasa';
+let sb = null, kullanici = null;
+let kasaAnahtar = null, kasaVar = false, sifreler = [], duzenlenenId = null;
+const dosyaOnbellek = { dosyalar: [], uygulamalar: [] };
+
+function toast(mesaj, hata = false) {
+  const t = $('#toast');
+  t.textContent = mesaj;
+  t.className = 'goster' + (hata ? ' hata' : '');
+  clearTimeout(toast.z);
+  toast.z = setTimeout(() => t.className = '', 3000);
+}
+function kacis(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function boyutYaz(b) {
+  if (!b && b !== 0) return '';
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+  if (b < 1073741824) return (b / 1048576).toFixed(1) + ' MB';
+  return (b / 1073741824).toFixed(2) + ' GB';
+}
+function tarihYaz(t) {
+  return t ? new Date(t).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+}
+async function kopyala(metin, ne) {
+  try {
+    await navigator.clipboard.writeText(metin);
+    toast(ne + ' kopyalandı');
+  } catch { toast('Kopyalanamadı', true); }
+}
+
+/* ---------------- Şifreleme (tarayıcıda) ----------------
+   Ana şifre → PBKDF2 (310.000 tur, SHA-256) → AES-GCM 256 anahtar.
+   Ana şifre hiçbir yere gönderilmez ve kaydedilmez.            */
+const enc = new TextEncoder(), dec = new TextDecoder();
+function b64(buf) {
+  const b = new Uint8Array(buf); let s = '';
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s);
+}
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function anahtarTuret(sifre, tuz) {
+  const ham = await crypto.subtle.importKey('raw', enc.encode(sifre), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: tuz, iterations: 310000, hash: 'SHA-256' },
+    ham, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function sifrele(anahtar, nesne) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, anahtar, enc.encode(JSON.stringify(nesne)));
+  return { veri: b64(ct), iv: b64(iv) };
+}
+async function coz(anahtar, veri, iv) {
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, anahtar, unb64(veri));
+  return JSON.parse(dec.decode(pt));
+}
+function sifreUret(uzunluk = 18) {
+  const k = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?-_+=';
+  const r = crypto.getRandomValues(new Uint32Array(uzunluk));
+  return [...r].map(x => k[x % k.length]).join('');
+}
+
+/* ---------------- Başlangıç ---------------- */
+async function baslat() {
+  if (AYAR.SUPABASE_URL.startsWith('BURAYA') || AYAR.SUPABASE_KEY.startsWith('BURAYA')) {
+    $('#ayar-uyari').classList.remove('gizli');
+    $('#g-buton').disabled = true;
+    return;
+  }
+  sb = supabase.createClient(AYAR.SUPABASE_URL, AYAR.SUPABASE_KEY);
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) anaEkranaGec(session.user);
+  sb.auth.onAuthStateChange((olay) => { if (olay === 'SIGNED_OUT') location.reload(); });
+}
+
+$('#form-giris').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('#g-buton'); btn.disabled = true; btn.textContent = 'Giriş yapılıyor...';
+  const { data, error } = await sb.auth.signInWithPassword({
+    email: $('#g-eposta').value.trim(), password: $('#g-sifre').value
+  });
+  btn.disabled = false; btn.textContent = 'Giriş Yap';
+  if (error) { toast('E-posta veya şifre hatalı', true); $('#g-sifre').value = ''; return; }
+  $('#g-sifre').value = '';
+  anaEkranaGec(data.user);
+});
+
+async function anaEkranaGec(u) {
+  kullanici = u;
+  $('#ekran-giris').classList.add('gizli');
+  $('#ekran-ana').classList.remove('gizli');
+  $('#kullanici-eposta').textContent = u.email;
+  await kasaDurumunuKontrolEt();
+  dosyalariYukle('dosyalar');
+  dosyalariYukle('uygulamalar');
+}
+
+$('#btn-cikis').addEventListener('click', async () => {
+  kasaKilitle(true);
+  await sb.auth.signOut();
+  location.reload();
+});
+
+/* ---------------- Sekmeler ---------------- */
+$$('nav button').forEach(b => b.addEventListener('click', () => {
+  $$('nav button').forEach(x => x.classList.toggle('aktif', x === b));
+  ['sifreler', 'dosyalar', 'uygulamalar'].forEach(s =>
+    $('#sekme-' + s).classList.toggle('gizli', s !== b.dataset.sekme));
+}));
+
+/* ---------------- Şifre kasası ---------------- */
+async function kasaDurumunuKontrolEt() {
+  const { data, error } = await sb.from('kasa_ayar').select('user_id').maybeSingle();
+  if (error) { toast('Veritabanı hatası: ' + error.message, true); return; }
+  kasaVar = !!data;
+  $('#kilit-baslik').textContent = kasaVar ? 'Şifre kasası kilitli' : 'Ana şifre oluştur';
+  $('#kilit-aciklama').innerHTML = kasaVar
+    ? 'Ana şifreni girerek kasayı aç.'
+    : 'Şifrelerin bu ana şifreyle tarayıcında şifrelenecek. <b>Unutursan şifreler kurtarılamaz</b>, bir yere not al. En az 8 karakter olsun.';
+  $('#k-tekrar-alan').classList.toggle('gizli', kasaVar);
+  $('#k-buton').textContent = kasaVar ? 'Kasayı Aç' : 'Oluştur ve Aç';
+}
+
+$('#form-kasa').addEventListener('submit', async e => {
+  e.preventDefault();
+  const sifre = $('#k-sifre').value;
+  const btn = $('#k-buton'); btn.disabled = true;
+  try {
+    if (!kasaVar) {
+      if (sifre.length < 8) throw new Error('Ana şifre en az 8 karakter olmalı');
+      if (sifre !== $('#k-tekrar').value) throw new Error('Şifreler aynı değil');
+      const tuz = crypto.getRandomValues(new Uint8Array(16));
+      const anahtar = await anahtarTuret(sifre, tuz);
+      const kontrol = await sifrele(anahtar, 'KASA_OK');
+      const { error } = await sb.from('kasa_ayar').insert({ tuz: b64(tuz), kontrol: kontrol.veri, iv: kontrol.iv });
+      if (error) throw error;
+      kasaAnahtar = anahtar; kasaVar = true;
+      toast('Kasa oluşturuldu');
+    } else {
+      const { data, error } = await sb.from('kasa_ayar').select('*').single();
+      if (error) throw error;
+      const anahtar = await anahtarTuret(sifre, unb64(data.tuz));
+      let ok = false;
+      try { ok = (await coz(anahtar, data.kontrol, data.iv)) === 'KASA_OK'; } catch {}
+      if (!ok) throw new Error('Ana şifre yanlış');
+      kasaAnahtar = anahtar;
+    }
+    $('#k-sifre').value = ''; $('#k-tekrar').value = '';
+    $('#kasa-kilit').classList.add('gizli');
+    $('#kasa-acik').classList.remove('gizli');
+    kilitSayaciniSifirla();
+    await sifreleriYukle();
+  } catch (err) {
+    toast(err.message || 'Hata', true);
+  } finally { btn.disabled = false; }
+});
+
+function kasaKilitle(sessiz) {
+  kasaAnahtar = null; sifreler = [];
+  $('#sifre-listesi').innerHTML = '';
+  $('#kasa-acik').classList.add('gizli');
+  $('#kasa-kilit').classList.remove('gizli');
+  if ($('#dlg-sifre').open) $('#dlg-sifre').close();
+  kasaDurumunuKontrolEt();
+  if (!sessiz) toast('Şifre kasası kilitlendi');
+}
+$('#btn-kilitle').addEventListener('click', () => kasaKilitle());
+
+let kilitZamanlayici;
+function kilitSayaciniSifirla() {
+  clearTimeout(kilitZamanlayici);
+  if (kasaAnahtar) kilitZamanlayici = setTimeout(() => kasaKilitle(), AYAR.OTOMATIK_KILIT_DK * 60000);
+}
+['click', 'keydown', 'mousemove', 'touchstart'].forEach(o =>
+  document.addEventListener(o, kilitSayaciniSifirla, { passive: true }));
+
+async function sifreleriYukle() {
+  const { data, error } = await sb.from('sifreler').select('id, veri, iv, guncelleme').order('guncelleme', { ascending: false });
+  if (error) { toast('Şifreler yüklenemedi: ' + error.message, true); return; }
+  sifreler = [];
+  for (const s of data) {
+    try { sifreler.push({ id: s.id, guncelleme: s.guncelleme, ...(await coz(kasaAnahtar, s.veri, s.iv)) }); }
+    catch { console.warn('Çözülemeyen kayıt', s.id); }
+  }
+  sifreleriCiz();
+}
+
+function sifreleriCiz() {
+  const ara = $('#sifre-ara').value.toLocaleLowerCase('tr');
+  const liste = sifreler.filter(s =>
+    [s.site, s.kullanici, s.kategori, s.not, s.adres].join(' ').toLocaleLowerCase('tr').includes(ara));
+  $('#kategori-liste').innerHTML = [...new Set(sifreler.map(s => s.kategori).filter(Boolean))]
+    .map(k => `<option value="${kacis(k)}">`).join('');
+  if (!liste.length) {
+    $('#sifre-listesi').innerHTML = `<div class="bos">${sifreler.length ? 'Aramaya uyan kayıt yok' : 'Henüz şifre eklemedin. <b>+ Yeni Şifre</b> ile başla.'}</div>`;
+    return;
+  }
+  $('#sifre-listesi').innerHTML = liste.map(s => `
+    <div class="kart" data-id="${s.id}">
+      <div class="simge">🔑</div>
+      <div class="icerik">
+        <div class="ad">${kacis(s.site)} ${s.kategori ? `<span class="etiket">${kacis(s.kategori)}</span>` : ''}</div>
+        <div class="detay">
+          ${s.kullanici ? `<span>👤 ${kacis(s.kullanici)}</span>` : ''}
+          <span class="gizli-sifre" data-durum="kapali">••••••••</span>
+          ${s.adres ? `<a href="${kacis(/^https?:\/\//i.test(s.adres) ? s.adres : 'https://' + s.adres)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent2)">↗ Aç</a>` : ''}
+        </div>
+        ${s.not ? `<div class="detay">📝 ${kacis(s.not)}</div>` : ''}
+      </div>
+      <div class="islemler">
+        <button class="btn ikincil kucuk" data-is="goster">👁</button>
+        ${s.kullanici ? '<button class="btn ikincil kucuk" data-is="kullanici">Kullanıcı</button>' : ''}
+        <button class="btn kucuk" data-is="kopyala">Şifreyi Kopyala</button>
+        <button class="btn ikincil kucuk" data-is="duzenle">✏️</button>
+        <button class="btn tehlike kucuk" data-is="sil">🗑</button>
+      </div>
+    </div>`).join('');
+}
+$('#sifre-ara').addEventListener('input', sifreleriCiz);
+
+$('#sifre-listesi').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-is]'); if (!b) return;
+  const kart = b.closest('.kart'); const s = sifreler.find(x => x.id === kart.dataset.id); if (!s) return;
+  const is = b.dataset.is;
+  if (is === 'goster') {
+    const el = kart.querySelector('.gizli-sifre');
+    const acik = el.dataset.durum === 'acik';
+    el.textContent = acik ? '••••••••' : s.sifre;
+    el.dataset.durum = acik ? 'kapali' : 'acik';
+  } else if (is === 'kopyala') kopyala(s.sifre, 'Şifre');
+  else if (is === 'kullanici') kopyala(s.kullanici, 'Kullanıcı adı');
+  else if (is === 'duzenle') sifreDiyaloguAc(s);
+  else if (is === 'sil') {
+    if (!confirm(`"${s.site}" kaydı silinsin mi? Bu geri alınamaz.`)) return;
+    const { error } = await sb.from('sifreler').delete().eq('id', s.id);
+    if (error) return toast('Silinemedi: ' + error.message, true);
+    sifreler = sifreler.filter(x => x.id !== s.id); sifreleriCiz(); toast('Silindi');
+  }
+});
+
+function sifreDiyaloguAc(s) {
+  duzenlenenId = s ? s.id : null;
+  $('#dlg-baslik').textContent = s ? 'Şifreyi Düzenle' : 'Yeni Şifre';
+  $('#s-site').value = s?.site || '';
+  $('#s-adres').value = s?.adres || '';
+  $('#s-kullanici').value = s?.kullanici || '';
+  $('#s-sifre').value = s?.sifre || '';
+  $('#s-sifre').type = 'password';
+  $('#s-kategori').value = s?.kategori || '';
+  $('#s-not').value = s?.not || '';
+  $('#dlg-sifre').showModal();
+}
+$('#btn-sifre-ekle').addEventListener('click', () => sifreDiyaloguAc(null));
+$('#s-iptal').addEventListener('click', () => $('#dlg-sifre').close());
+$('#s-goster').addEventListener('click', () => { const i = $('#s-sifre'); i.type = i.type === 'password' ? 'text' : 'password'; });
+$('#s-uret').addEventListener('click', () => { $('#s-sifre').value = sifreUret(); $('#s-sifre').type = 'text'; });
+
+$('#form-sifre').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!kasaAnahtar) return toast('Kasa kilitli', true);
+  const kayit = {
+    site: $('#s-site').value.trim(), adres: $('#s-adres').value.trim(),
+    kullanici: $('#s-kullanici').value.trim(), sifre: $('#s-sifre').value,
+    kategori: $('#s-kategori').value.trim(), not: $('#s-not').value.trim()
+  };
+  const btn = $('#s-kaydet'); btn.disabled = true;
+  const sifreli = await sifrele(kasaAnahtar, kayit);
+  const sorgu = duzenlenenId
+    ? sb.from('sifreler').update({ ...sifreli, guncelleme: new Date().toISOString() }).eq('id', duzenlenenId)
+    : sb.from('sifreler').insert(sifreli);
+  const { error } = await sorgu;
+  btn.disabled = false;
+  if (error) return toast('Kaydedilemedi: ' + error.message, true);
+  $('#dlg-sifre').close();
+  toast('Kaydedildi');
+  sifreleriYukle();
+});
+
+/* ---------------- Dosyalar & Uygulamalar ---------------- */
+function temizAd(ad) {
+  const tr = { 'ç':'c','ğ':'g','ı':'i','İ':'I','ö':'o','ş':'s','ü':'u','Ç':'C','Ğ':'G','Ö':'O','Ş':'S','Ü':'U' };
+  return ad.replace(/[çğıİöşüÇĞÖŞÜ]/g, c => tr[c])
+    .normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^A-Za-z0-9._-]+/g, '_').replace(/_+/g, '_').slice(-120) || 'dosya';
+}
+const gorunenAd = ad => ad.replace(/^\d+_/, '');
+function simgeSec(ad) {
+  const u = (ad.split('.').pop() || '').toLowerCase();
+  if (['jpg','jpeg','png','gif','webp','heic','svg','bmp'].includes(u)) return '🖼️';
+  if (['mp4','mov','avi','mkv','webm'].includes(u)) return '🎬';
+  if (['mp3','wav','flac','m4a','ogg','aac'].includes(u)) return '🎵';
+  if (u === 'pdf') return '📕';
+  if (['doc','docx','odt','rtf','txt','md'].includes(u)) return '📄';
+  if (['xls','xlsx','csv','ods'].includes(u)) return '📊';
+  if (['ppt','pptx','odp'].includes(u)) return '📽️';
+  if (['zip','rar','7z','tar','gz'].includes(u)) return '🗜️';
+  if (u === 'apk') return '🤖';
+  if (['exe','msi','dmg','pkg','appimage','deb'].includes(u)) return '💿';
+  if (['crx','xpi'].includes(u)) return '🧩';
+  return '📎';
+}
+const klasorYolu = k => `${kullanici.id}/${k}`;
+
+async function dosyalariYukle(klasor) {
+  const { data, error } = await sb.storage.from(BUCKET).list(klasorYolu(klasor), {
+    limit: 1000, sortBy: { column: 'created_at', order: 'desc' }
+  });
+  if (error) { toast('Dosyalar yüklenemedi: ' + error.message, true); return; }
+  dosyaOnbellek[klasor] = data.filter(d => d.id && d.name !== '.emptyFolderPlaceholder');
+  dosyalariCiz(klasor);
+  kullanimiGoster();
+}
+
+function dosyalariCiz(klasor) {
+  const ara = ($(`.dosya-ara[data-klasor="${klasor}"]`).value || '').toLocaleLowerCase('tr');
+  const liste = dosyaOnbellek[klasor].filter(d => gorunenAd(d.name).toLocaleLowerCase('tr').includes(ara));
+  const kutu = $('#liste-' + klasor);
+  if (!liste.length) {
+    kutu.innerHTML = `<div class="bos">${dosyaOnbellek[klasor].length ? 'Aramaya uyan dosya yok' : 'Henüz bir şey yüklemedin.'}</div>`;
+    return;
+  }
+  kutu.innerHTML = liste.map(d => `
+    <div class="kart" data-ad="${kacis(d.name)}">
+      <div class="simge">${simgeSec(d.name)}</div>
+      <div class="icerik">
+        <div class="ad" title="${kacis(gorunenAd(d.name))}">${kacis(gorunenAd(d.name))}</div>
+        <div class="detay"><span>${boyutYaz(d.metadata?.size)}</span><span>${tarihYaz(d.created_at)}</span></div>
+      </div>
+      <div class="islemler">
+        <button class="btn kucuk" data-is="indir">⬇ İndir</button>
+        <button class="btn tehlike kucuk" data-is="sil">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function kullanimiGoster() {
+  const toplam = [...dosyaOnbellek.dosyalar, ...dosyaOnbellek.uygulamalar]
+    .reduce((t, d) => t + (d.metadata?.size || 0), 0);
+  const yuzde = Math.min(100, toplam / (AYAR.KOTA_MB * 1048576) * 100);
+  $$('.kullanim').forEach(el => el.innerHTML =
+    `Kullanılan: ${boyutYaz(toplam)} / ${AYAR.KOTA_MB >= 1024 ? AYAR.KOTA_MB / 1024 + ' GB' : AYAR.KOTA_MB + ' MB'}
+     <div class="cubuk" style="width:160px"><div style="width:${yuzde}%"></div></div>`);
+}
+
+$$('.dosya-ara').forEach(i => i.addEventListener('input', () => dosyalariCiz(i.dataset.klasor)));
+
+['dosyalar', 'uygulamalar'].forEach(klasor => {
+  $('#liste-' + klasor).addEventListener('click', async e => {
+    const b = e.target.closest('button[data-is]'); if (!b) return;
+    const ad = b.closest('.kart').dataset.ad;
+    const yol = `${klasorYolu(klasor)}/${ad}`;
+    if (b.dataset.is === 'indir') {
+      const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(yol, 120, { download: gorunenAd(ad) });
+      if (error) return toast('İndirilemedi: ' + error.message, true);
+      const a = document.createElement('a'); a.href = data.signedUrl; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+    } else if (b.dataset.is === 'sil') {
+      if (!confirm(`"${gorunenAd(ad)}" silinsin mi? Bu geri alınamaz.`)) return;
+      const { error } = await sb.storage.from(BUCKET).remove([yol]);
+      if (error) return toast('Silinemedi: ' + error.message, true);
+      toast('Silindi'); dosyalariYukle(klasor);
+    }
+  });
+});
+
+let hedefKlasor = 'dosyalar';
+$$('.surukle').forEach(alan => {
+  alan.addEventListener('click', () => { hedefKlasor = alan.dataset.klasor; $('#dosya-sec').click(); });
+  alan.addEventListener('dragover', e => { e.preventDefault(); alan.classList.add('ustunde'); });
+  alan.addEventListener('dragleave', () => alan.classList.remove('ustunde'));
+  alan.addEventListener('drop', e => {
+    e.preventDefault(); alan.classList.remove('ustunde');
+    dosyalariGonder([...e.dataTransfer.files], alan.dataset.klasor);
+  });
+});
+$('#dosya-sec').addEventListener('change', e => {
+  dosyalariGonder([...e.target.files], hedefKlasor); e.target.value = '';
+});
+
+async function dosyalariGonder(dosyalar, klasor) {
+  if (!dosyalar.length) return;
+  const alan = $(`.surukle[data-klasor="${klasor}"]`);
+  const eskiMetin = alan.innerHTML;
+  let basarili = 0;
+  for (let i = 0; i < dosyalar.length; i++) {
+    const f = dosyalar[i];
+    if (f.size > AYAR.MAX_DOSYA_MB * 1048576) { toast(`${f.name}: ${AYAR.MAX_DOSYA_MB} MB sınırını aşıyor`, true); continue; }
+    alan.innerHTML = `⏳ Yükleniyor (${i + 1}/${dosyalar.length}): <b>${kacis(f.name)}</b>`;
+    const yol = `${klasorYolu(klasor)}/${Date.now()}_${temizAd(f.name)}`;
+    const { error } = await sb.storage.from(BUCKET).upload(yol, f, {
+      contentType: f.type || 'application/octet-stream', upsert: false
+    });
+    if (error) toast(`${f.name} yüklenemedi: ${error.message}`, true); else basarili++;
+  }
+  alan.innerHTML = eskiMetin;
+  if (basarili) toast(`${basarili} dosya yüklendi`);
+  dosyalariYukle(klasor);
+}
+
+baslat();
+</script>
+</body>
+</html>
