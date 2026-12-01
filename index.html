@@ -110,6 +110,16 @@ dialog.genis{width:min(900px,96vw)}
 .toplamlar{margin-left:auto;max-width:320px;margin-top:12px}
 .toplamlar div{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted)}
 .toplamlar .genel{color:var(--text);font-weight:700;font-size:17px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.bolum-baslik{margin:24px 0 12px;font-size:16px}
+.not-yaz{display:flex;gap:10px;align-items:flex-end;margin-bottom:12px}
+.not-yaz textarea{flex:1}
+.not-kart{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.not-kart .metin{white-space:pre-wrap;line-height:1.55;word-break:break-word}
+.not-kart .alt{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--muted);font-size:12px}
+.foto-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.foto-izgara .foto{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--panel2);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+.foto-izgara img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:600px){.foto-izgara{grid-template-columns:repeat(3,1fr);gap:4px}.not-yaz{flex-direction:column;align-items:stretch}}
 @media (max-width:600px){.iki{grid-template-columns:1fr}input,select,textarea{font-size:16px}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw}
 #toast.goster{opacity:1}
@@ -154,10 +164,10 @@ dialog.genis{width:min(900px,96vw)}
     </div>
     <nav>
       <button data-sekme="musteriler" class="aktif">👥 Müşteriler</button>
+      <button data-sekme="tedarikciler">🏭 Tedarikçiler</button>
       <button data-sekme="teklifler">📄 Teklifler</button>
-      <button data-sekme="sifreler">🔑 Şifreler</button>
-      <button data-sekme="dosyalar">📁 Dosyalar</button>
-      <button data-sekme="uygulamalar">📦 Uygulamalar</button>
+      <button data-sekme="sifreler">🔑 Önemli Şifreler</button>
+      <button data-sekme="ozel">💑 Gökçe &amp; Servet</button>
     </nav>
   </header>
 
@@ -214,29 +224,99 @@ dialog.genis{width:min(900px,96vw)}
       </div>
     </div>
 
-    <!-- DOSYALAR -->
-    <div id="sekme-dosyalar" class="gizli">
-      <div class="surukle" data-klasor="dosyalar">
-        📤 Dosyaları buraya sürükle ya da <b>tıklayıp seç</b><br>
-        <span class="bilgi">Tek dosya en fazla 50 MB</span>
+    <!-- TEDARİKÇİLER -->
+    <div id="sekme-tedarikciler" class="gizli">
+      <div class="arac">
+        <input id="tedarikci-ara" placeholder="🔍 Firma, yetkili, ürün/hizmet ara...">
+        <button class="btn" id="btn-tedarikci-ekle">+ Yeni Tedarikçi</button>
       </div>
-      <div class="arac"><input class="dosya-ara" data-klasor="dosyalar" placeholder="🔍 Dosya ara..."><span class="bilgi kullanim"></span></div>
-      <div class="liste" id="liste-dosyalar"></div>
+      <div class="bilgi" id="tedarikci-sayi" style="margin-bottom:10px"></div>
+      <div class="liste" id="tedarikci-listesi"></div>
     </div>
 
-    <!-- UYGULAMALAR -->
-    <div id="sekme-uygulamalar" class="gizli">
-      <div class="surukle" data-klasor="uygulamalar">
-        📦 Kurulum dosyalarını (APK, EXE, ZIP, eklenti...) buraya sürükle ya da <b>tıklayıp seç</b><br>
-        <span class="bilgi">Tek dosya en fazla 50 MB</span>
+    <!-- GÖKÇE & SERVET -->
+    <div id="sekme-ozel" class="gizli">
+      <div class="kilit" id="ozel-kilit">
+        <div class="ikon">💑</div>
+        <h2>Gökçe &amp; Servet</h2>
+        <p>Bu alan şifreli. Devam etmek için 4 haneli şifreyi gir.</p>
+        <form id="form-ozel">
+          <input id="ozel-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"
+                 style="text-align:center;font-size:24px;letter-spacing:10px;margin-top:16px" placeholder="••••">
+          <button class="btn" type="submit">Aç</button>
+        </form>
       </div>
-      <div class="arac"><input class="dosya-ara" data-klasor="uygulamalar" placeholder="🔍 Uygulama ara..."><span class="bilgi kullanim"></span></div>
-      <div class="liste" id="liste-uygulamalar"></div>
+
+      <div id="ozel-acik" class="gizli">
+        <div class="arac" style="justify-content:space-between">
+          <h2 style="font-size:20px">💑 Gökçe &amp; Servet</h2>
+          <button class="btn ikincil kucuk" id="btn-ozel-kilitle">🔒 Kilitle</button>
+        </div>
+
+        <h3 class="bolum-baslik">📝 Notlar</h3>
+        <form id="form-not" class="not-yaz">
+          <textarea id="not-metin" rows="3" placeholder="Bir not, anı ya da yazı ekle..."></textarea>
+          <button class="btn" type="submit" id="not-kaydet">Ekle</button>
+        </form>
+        <div class="liste" id="not-listesi"></div>
+
+        <h3 class="bolum-baslik">📷 Fotoğraflar <span class="bilgi">(Google Drive'da saklanır)</span></h3>
+        <div id="drive-bagli-degil" class="bos">
+          Fotoğraflar <b>saritoprakspam@gmail.com</b> hesabının Google Drive'ında saklanır.<br><br>
+          <button class="btn" id="btn-drive-baglan">Google Drive'a Bağlan</button>
+        </div>
+        <div id="drive-bagli" class="gizli">
+          <div class="surukle" id="foto-surukle">
+            📷 Fotoğrafları buraya sürükle ya da <b>dokunup seç</b><br>
+            <span class="bilgi">Fotoğraflar küçültülüp Drive'daki "Gökçe ve Servet" klasörüne yüklenir</span>
+          </div>
+          <div class="foto-izgara" id="foto-izgara"></div>
+        </div>
+      </div>
     </div>
   </main>
 </section>
 
-<input type="file" id="dosya-sec" multiple class="gizli">
+<input type="file" id="foto-sec" accept="image/*" multiple class="gizli">
+
+<!-- Tedarikçi ekle/düzenle -->
+<dialog id="dlg-tedarikci">
+  <form id="form-tedarikci">
+    <h3 id="dlg-tedarikci-baslik">Yeni Tedarikçi</h3>
+    <label>Firma adı *</label>
+    <input id="td-firma" required>
+    <div class="iki">
+      <div><label>Yetkili kişi</label><input id="td-yetkili"></div>
+      <div><label>Telefon</label><input id="td-telefon" type="tel"></div>
+      <div><label>E-posta</label><input id="td-eposta" type="email"></div>
+      <div><label>Web sitesi</label><input id="td-web"></div>
+      <div><label>Ürün / hizmet</label><input id="td-kategori" list="td-kategori-liste" placeholder="ör. Kablo, Pano, Aydınlatma"></div>
+      <div><label>Vergi dairesi / No</label><input id="td-vergi"></div>
+    </div>
+    <datalist id="td-kategori-liste"></datalist>
+    <label>Adres</label>
+    <textarea id="td-adres" rows="2"></textarea>
+    <label>Not</label>
+    <textarea id="td-not" rows="2" placeholder="ör. Ödeme vadesi, iskonto, teslim süresi..."></textarea>
+    <div class="alt-butonlar">
+      <button type="button" class="btn ikincil" data-kapat>Vazgeç</button>
+      <button type="submit" class="btn">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Fotoğraf görüntüle -->
+<dialog id="dlg-foto" class="genis" style="padding:12px">
+  <img id="foto-buyuk" alt="" style="width:100%;max-height:75vh;object-fit:contain;border-radius:10px;background:#000">
+  <div class="alt-butonlar" style="margin-top:12px;justify-content:space-between">
+    <span class="bilgi" id="foto-tarih"></span>
+    <div style="display:flex;gap:8px">
+      <a class="btn ikincil" id="foto-drive" target="_blank" rel="noopener" style="text-decoration:none">Drive'da aç</a>
+      <button type="button" class="btn tehlike" id="foto-sil">🗑 Sil</button>
+      <button type="button" class="btn" data-kapat>Kapat</button>
+    </div>
+  </div>
+</dialog>
 
 <!-- Şifre ekle/düzenle -->
 <dialog id="dlg-sifre">
@@ -359,7 +439,13 @@ const AYAR = {
   SUPABASE_KEY: 'sb_publishable_4u6zEKLDbipEUuW5QAmTzg_rWTzV-Bj',  // herkese açık "publishable" anahtar (gizli değil)
   OTOMATIK_KILIT_DK: 10,                    // bu kadar dakika işlem yapılmazsa şifre kasası kilitlenir
   MAX_DOSYA_MB: 50,
-  KOTA_MB: 1024                             // ücretsiz plan: 1 GB
+  KOTA_MB: 1024,                            // ücretsiz plan: 1 GB
+  // Gökçe & Servet alanı: şifrenin kendisi değil, özeti (hash) saklanır
+  OZEL_PIN_OZET: '83ae6d17eace49787588184294bf68990f1606f597008f21303e78103b6c82e0',
+  // Google Drive bağlantısı (Google Cloud > APIs & Services > Credentials > OAuth client ID)
+  GOOGLE_CLIENT_ID: '906318284878-pgnmn3u2qfn90d1c9a1mv0j88edqfc5n.apps.googleusercontent.com',
+  GOOGLE_HESAP: 'saritoprakspam@gmail.com',
+  DRIVE_KLASOR: 'Gökçe ve Servet'
 };
 
 /* ---------------- Yardımcılar ---------------- */
@@ -461,9 +547,8 @@ async function anaEkranaGec(u) {
   await musterileriYukle();
   await teklifleriYukle();
   firmaYukle();
+  tedarikcileriYukle();
   await kasaDurumunuKontrolEt();
-  dosyalariYukle('dosyalar');
-  dosyalariYukle('uygulamalar');
 }
 
 $('#g-goster').addEventListener('click', () => {
@@ -480,8 +565,9 @@ $('#btn-cikis').addEventListener('click', async () => {
 /* ---------------- Sekmeler ---------------- */
 $$('nav button').forEach(b => b.addEventListener('click', () => {
   $$('nav button').forEach(x => x.classList.toggle('aktif', x === b));
-  ['musteriler', 'teklifler', 'sifreler', 'dosyalar', 'uygulamalar'].forEach(s =>
+  ['musteriler', 'tedarikciler', 'teklifler', 'sifreler', 'ozel'].forEach(s =>
     $('#sekme-' + s).classList.toggle('gizli', s !== b.dataset.sekme));
+  if (b.dataset.sekme !== 'ozel' && ozelAcik) ozelKilitle(true);
 }));
 
 /* ================================================================
@@ -1021,126 +1107,361 @@ $('#form-sifre').addEventListener('submit', async e => {
   sifreleriYukle();
 });
 
-/* ---------------- Dosyalar & Uygulamalar ---------------- */
-function temizAd(ad) {
-  const tr = { 'ç':'c','ğ':'g','ı':'i','İ':'I','ö':'o','ş':'s','ü':'u','Ç':'C','Ğ':'G','Ö':'O','Ş':'S','Ü':'U' };
-  return ad.replace(/[çğıİöşüÇĞÖŞÜ]/g, c => tr[c])
-    .normalize('NFKD').replace(/[̀-ͯ]/g, '')
-    .replace(/[^A-Za-z0-9._-]+/g, '_').replace(/_+/g, '_').slice(-120) || 'dosya';
-}
-const gorunenAd = ad => ad.replace(/^\d+_/, '');
-function simgeSec(ad) {
-  const u = (ad.split('.').pop() || '').toLowerCase();
-  if (['jpg','jpeg','png','gif','webp','heic','svg','bmp'].includes(u)) return '🖼️';
-  if (['mp4','mov','avi','mkv','webm'].includes(u)) return '🎬';
-  if (['mp3','wav','flac','m4a','ogg','aac'].includes(u)) return '🎵';
-  if (u === 'pdf') return '📕';
-  if (['doc','docx','odt','rtf','txt','md'].includes(u)) return '📄';
-  if (['xls','xlsx','csv','ods'].includes(u)) return '📊';
-  if (['ppt','pptx','odp'].includes(u)) return '📽️';
-  if (['zip','rar','7z','tar','gz'].includes(u)) return '🗜️';
-  if (u === 'apk') return '🤖';
-  if (['exe','msi','dmg','pkg','appimage','deb'].includes(u)) return '💿';
-  if (['crx','xpi'].includes(u)) return '🧩';
-  return '📎';
-}
-const klasorYolu = k => `${kullanici.id}/${k}`;
+/* ================================================================
+   TEDARİKÇİLER
+   ================================================================ */
+let tedarikciler = [], duzenlenenTedarikci = null;
+const webAdres = w => /^https?:\/\//i.test(w) ? w : 'https://' + w;
 
-async function dosyalariYukle(klasor) {
-  const { data, error } = await sb.storage.from(BUCKET).list(klasorYolu(klasor), {
-    limit: 1000, sortBy: { column: 'created_at', order: 'desc' }
-  });
-  if (error) { toast('Dosyalar yüklenemedi: ' + error.message, true); return; }
-  dosyaOnbellek[klasor] = data.filter(d => d.id && d.name !== '.emptyFolderPlaceholder');
-  dosyalariCiz(klasor);
-  kullanimiGoster();
+async function tedarikcileriYukle() {
+  const { data, error } = await sb.from('tedarikciler').select('*').order('firma');
+  if (error) return toast('Tedarikçiler yüklenemedi: ' + error.message, true);
+  tedarikciler = data; tedarikcileriCiz();
 }
 
-function dosyalariCiz(klasor) {
-  const ara = ($(`.dosya-ara[data-klasor="${klasor}"]`).value || '').toLocaleLowerCase('tr');
-  const liste = dosyaOnbellek[klasor].filter(d => gorunenAd(d.name).toLocaleLowerCase('tr').includes(ara));
-  const kutu = $('#liste-' + klasor);
+function tedarikcileriCiz() {
+  const ara = $('#tedarikci-ara').value.toLocaleLowerCase('tr');
+  const liste = tedarikciler.filter(t =>
+    [t.firma, t.yetkili, t.telefon, t.eposta, t.kategori, t.notlar].join(' ').toLocaleLowerCase('tr').includes(ara));
+  $('#tedarikci-sayi').textContent = tedarikciler.length ? `${tedarikciler.length} tedarikçi` : '';
+  $('#td-kategori-liste').innerHTML = [...new Set(tedarikciler.map(t => t.kategori).filter(Boolean))]
+    .map(k => `<option value="${kacis(k)}">`).join('');
   if (!liste.length) {
-    kutu.innerHTML = `<div class="bos">${dosyaOnbellek[klasor].length ? 'Aramaya uyan dosya yok' : 'Henüz bir şey yüklemedin.'}</div>`;
+    $('#tedarikci-listesi').innerHTML = `<div class="bos">${tedarikciler.length ? 'Aramaya uyan tedarikçi yok' : 'Henüz tedarikçi eklemedin. <b>+ Yeni Tedarikçi</b> ile başla.'}</div>`;
     return;
   }
-  kutu.innerHTML = liste.map(d => `
-    <div class="kart" data-ad="${kacis(d.name)}">
-      <div class="simge">${simgeSec(d.name)}</div>
+  $('#tedarikci-listesi').innerHTML = liste.map(t => `
+    <div class="kart" data-id="${t.id}">
+      <div class="simge">🏭</div>
       <div class="icerik">
-        <div class="ad" title="${kacis(gorunenAd(d.name))}">${kacis(gorunenAd(d.name))}</div>
-        <div class="detay"><span>${boyutYaz(d.metadata?.size)}</span><span>${tarihYaz(d.created_at)}</span></div>
+        <div class="ad">${kacis(t.firma)} ${t.kategori ? `<span class="etiket">${kacis(t.kategori)}</span>` : ''}</div>
+        <div class="detay">
+          ${t.yetkili ? `<span>👤 ${kacis(t.yetkili)}</span>` : ''}
+          ${t.telefon ? `<a href="tel:${kacis(t.telefon.replace(/\s/g, ''))}">📞 ${kacis(t.telefon)}</a>` : ''}
+          ${t.eposta ? `<a href="mailto:${kacis(t.eposta)}">✉️ ${kacis(t.eposta)}</a>` : ''}
+          ${t.web ? `<a href="${kacis(webAdres(t.web))}" target="_blank" rel="noopener noreferrer">🌐 Web</a>` : ''}
+        </div>
+        ${t.notlar ? `<div class="detay">📝 ${kacis(t.notlar)}</div>` : ''}
       </div>
       <div class="islemler">
-        <button class="btn kucuk" data-is="indir">⬇ İndir</button>
+        <button class="btn ikincil kucuk" data-is="duzenle">✏️</button>
         <button class="btn tehlike kucuk" data-is="sil">🗑</button>
       </div>
     </div>`).join('');
 }
+$('#tedarikci-ara').addEventListener('input', tedarikcileriCiz);
 
-function kullanimiGoster() {
-  const toplam = [...dosyaOnbellek.dosyalar, ...dosyaOnbellek.uygulamalar]
-    .reduce((t, d) => t + (d.metadata?.size || 0), 0);
-  const yuzde = Math.min(100, toplam / (AYAR.KOTA_MB * 1048576) * 100);
-  $$('.kullanim').forEach(el => el.innerHTML =
-    `Kullanılan: ${boyutYaz(toplam)} / ${AYAR.KOTA_MB >= 1024 ? AYAR.KOTA_MB / 1024 + ' GB' : AYAR.KOTA_MB + ' MB'}
-     <div class="cubuk" style="width:160px"><div style="width:${yuzde}%"></div></div>`);
+function tedarikciDiyaloguAc(t) {
+  duzenlenenTedarikci = t ? t.id : null;
+  $('#dlg-tedarikci-baslik').textContent = t ? 'Tedarikçiyi Düzenle' : 'Yeni Tedarikçi';
+  const alanlar = { firma: 'firma', yetkili: 'yetkili', telefon: 'telefon', eposta: 'eposta', web: 'web', kategori: 'kategori', vergi: 'vergi', adres: 'adres', not: 'notlar' };
+  Object.entries(alanlar).forEach(([id, k]) => $('#td-' + id).value = t?.[k] || '');
+  $('#dlg-tedarikci').showModal();
 }
+$('#btn-tedarikci-ekle').addEventListener('click', () => tedarikciDiyaloguAc(null));
 
-$$('.dosya-ara').forEach(i => i.addEventListener('input', () => dosyalariCiz(i.dataset.klasor)));
-
-['dosyalar', 'uygulamalar'].forEach(klasor => {
-  $('#liste-' + klasor).addEventListener('click', async e => {
-    const b = e.target.closest('button[data-is]'); if (!b) return;
-    const ad = b.closest('.kart').dataset.ad;
-    const yol = `${klasorYolu(klasor)}/${ad}`;
-    if (b.dataset.is === 'indir') {
-      const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(yol, 120, { download: gorunenAd(ad) });
-      if (error) return toast('İndirilemedi: ' + error.message, true);
-      const a = document.createElement('a'); a.href = data.signedUrl; a.rel = 'noopener';
-      document.body.appendChild(a); a.click(); a.remove();
-    } else if (b.dataset.is === 'sil') {
-      if (!confirm(`"${gorunenAd(ad)}" silinsin mi? Bu geri alınamaz.`)) return;
-      const { error } = await sb.storage.from(BUCKET).remove([yol]);
-      if (error) return toast('Silinemedi: ' + error.message, true);
-      toast('Silindi'); dosyalariYukle(klasor);
-    }
-  });
+$('#form-tedarikci').addEventListener('submit', async e => {
+  e.preventDefault();
+  const kayit = {
+    firma: $('#td-firma').value.trim(), yetkili: $('#td-yetkili').value.trim(),
+    telefon: $('#td-telefon').value.trim(), eposta: $('#td-eposta').value.trim(),
+    web: $('#td-web').value.trim(), kategori: $('#td-kategori').value.trim(),
+    vergi: $('#td-vergi').value.trim(), adres: $('#td-adres').value.trim(), notlar: $('#td-not').value.trim()
+  };
+  const { error } = duzenlenenTedarikci
+    ? await sb.from('tedarikciler').update(kayit).eq('id', duzenlenenTedarikci)
+    : await sb.from('tedarikciler').insert(kayit);
+  if (error) return toast('Kaydedilemedi: ' + error.message, true);
+  $('#dlg-tedarikci').close(); toast('Tedarikçi kaydedildi'); tedarikcileriYukle();
 });
 
-let hedefKlasor = 'dosyalar';
-$$('.surukle').forEach(alan => {
-  alan.addEventListener('click', () => { hedefKlasor = alan.dataset.klasor; $('#dosya-sec').click(); });
-  alan.addEventListener('dragover', e => { e.preventDefault(); alan.classList.add('ustunde'); });
-  alan.addEventListener('dragleave', () => alan.classList.remove('ustunde'));
-  alan.addEventListener('drop', e => {
-    e.preventDefault(); alan.classList.remove('ustunde');
-    dosyalariGonder([...e.dataTransfer.files], alan.dataset.klasor);
-  });
-});
-$('#dosya-sec').addEventListener('change', e => {
-  dosyalariGonder([...e.target.files], hedefKlasor); e.target.value = '';
-});
-
-async function dosyalariGonder(dosyalar, klasor) {
-  if (!dosyalar.length) return;
-  const alan = $(`.surukle[data-klasor="${klasor}"]`);
-  const eskiMetin = alan.innerHTML;
-  let basarili = 0;
-  for (let i = 0; i < dosyalar.length; i++) {
-    const f = dosyalar[i];
-    if (f.size > AYAR.MAX_DOSYA_MB * 1048576) { toast(`${f.name}: ${AYAR.MAX_DOSYA_MB} MB sınırını aşıyor`, true); continue; }
-    alan.innerHTML = `⏳ Yükleniyor (${i + 1}/${dosyalar.length}): <b>${kacis(f.name)}</b>`;
-    const yol = `${klasorYolu(klasor)}/${Date.now()}_${temizAd(f.name)}`;
-    const { error } = await sb.storage.from(BUCKET).upload(yol, f, {
-      contentType: f.type || 'application/octet-stream', upsert: false
-    });
-    if (error) toast(`${f.name} yüklenemedi: ${error.message}`, true); else basarili++;
+$('#tedarikci-listesi').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-is]'); if (!b) return;
+  const t = tedarikciler.find(x => x.id === b.closest('.kart').dataset.id); if (!t) return;
+  if (b.dataset.is === 'duzenle') tedarikciDiyaloguAc(t);
+  else if (b.dataset.is === 'sil') {
+    if (!confirm(`"${t.firma}" silinsin mi? Bu geri alınamaz.`)) return;
+    const { error } = await sb.from('tedarikciler').delete().eq('id', t.id);
+    if (error) return toast('Silinemedi: ' + error.message, true);
+    toast('Tedarikçi silindi'); tedarikcileriYukle();
   }
-  alan.innerHTML = eskiMetin;
-  if (basarili) toast(`${basarili} dosya yüklendi`);
-  dosyalariYukle(klasor);
+});
+
+/* ================================================================
+   GÖKÇE & SERVET — şifreli alan (notlar Supabase'te, fotoğraflar Google Drive'da)
+   ================================================================ */
+let ozelAcik = false, ozelNotlar = [], duzenlenenNot = null, ozelZamanlayici;
+
+async function sha256Hex(t) {
+  const h = await crypto.subtle.digest('SHA-256', enc.encode(t));
+  return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
+
+$('#form-ozel').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pin = $('#ozel-pin').value.trim();
+  if ((await sha256Hex('kasa-ozel-alan:' + pin)) !== AYAR.OZEL_PIN_OZET) {
+    $('#ozel-pin').value = '';
+    await new Promise(r => setTimeout(r, 800));
+    return toast('Şifre yanlış', true);
+  }
+  $('#ozel-pin').value = '';
+  ozelAc();
+});
+
+function ozelAc() {
+  ozelAcik = true;
+  $('#ozel-kilit').classList.add('gizli');
+  $('#ozel-acik').classList.remove('gizli');
+  ozelSayaciSifirla();
+  notlariYukle();
+  driveHazirla();
+}
+
+function ozelKilitle(sessiz) {
+  ozelAcik = false; ozelNotlar = []; duzenlenenNot = null;
+  clearTimeout(ozelZamanlayici);
+  $('#not-listesi').innerHTML = ''; $('#not-metin').value = ''; $('#not-kaydet').textContent = 'Ekle';
+  fotolariTemizle();
+  if ($('#dlg-foto').open) $('#dlg-foto').close();
+  $('#ozel-acik').classList.add('gizli');
+  $('#ozel-kilit').classList.remove('gizli');
+  if (!sessiz) toast('Gökçe & Servet alanı kilitlendi');
+}
+$('#btn-ozel-kilitle').addEventListener('click', () => ozelKilitle());
+
+function ozelSayaciSifirla() {
+  clearTimeout(ozelZamanlayici);
+  if (ozelAcik) ozelZamanlayici = setTimeout(() => ozelKilitle(), AYAR.OTOMATIK_KILIT_DK * 60000);
+}
+['click', 'keydown', 'touchstart'].forEach(o => document.addEventListener(o, ozelSayaciSifirla, { passive: true }));
+
+/* ---- Notlar ---- */
+async function notlariYukle() {
+  const { data, error } = await sb.from('ozel_notlar').select('*').order('olusturma', { ascending: false });
+  if (error) return toast('Notlar yüklenemedi: ' + error.message, true);
+  if (!ozelAcik) return;
+  ozelNotlar = data; notlariCiz();
+}
+function notlariCiz() {
+  $('#not-listesi').innerHTML = ozelNotlar.length ? ozelNotlar.map(n => `
+    <div class="not-kart" data-id="${n.id}">
+      <div class="metin">${kacis(n.metin)}</div>
+      <div class="alt"><span>${tarihYaz(n.olusturma)}</span>
+        <span style="display:flex;gap:6px">
+          <button class="btn ikincil kucuk" data-is="duzenle">✏️</button>
+          <button class="btn tehlike kucuk" data-is="sil">🗑</button>
+        </span></div>
+    </div>`).join('') : '<div class="bos">Henüz not yok. İlk notu yukarıdan ekle 💙</div>';
+}
+$('#form-not').addEventListener('submit', async e => {
+  e.preventDefault();
+  const metin = $('#not-metin').value.trim(); if (!metin) return;
+  const btn = $('#not-kaydet'); btn.disabled = true;
+  const { error } = duzenlenenNot
+    ? await sb.from('ozel_notlar').update({ metin, guncelleme: new Date().toISOString() }).eq('id', duzenlenenNot)
+    : await sb.from('ozel_notlar').insert({ metin });
+  btn.disabled = false;
+  if (error) return toast('Kaydedilemedi: ' + error.message, true);
+  duzenlenenNot = null; $('#not-metin').value = ''; btn.textContent = 'Ekle';
+  toast('Not kaydedildi'); notlariYukle();
+});
+$('#not-listesi').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-is]'); if (!b) return;
+  const n = ozelNotlar.find(x => x.id === b.closest('.not-kart').dataset.id); if (!n) return;
+  if (b.dataset.is === 'duzenle') {
+    duzenlenenNot = n.id; $('#not-metin').value = n.metin; $('#not-kaydet').textContent = 'Güncelle';
+    $('#not-metin').focus();
+  } else if (b.dataset.is === 'sil') {
+    if (!confirm('Bu not silinsin mi? Bu geri alınamaz.')) return;
+    const { error } = await sb.from('ozel_notlar').delete().eq('id', n.id);
+    if (error) return toast('Silinemedi: ' + error.message, true);
+    toast('Not silindi'); notlariYukle();
+  }
+});
+
+/* ---- Google Drive fotoğrafları ---- */
+let driveToken = null, driveBitis = 0, tokenClient = null, driveKlasorId = null, driveFotolar = [];
+const fotoUrl = new Map();
+const DRIVE_API = 'https://www.googleapis.com/drive/v3';
+const driveGecerli = () => !!driveToken && Date.now() < driveBitis;
+try {
+  const k = JSON.parse(sessionStorage.getItem('kasaDrive') || 'null');
+  if (k && Date.now() < k.b) { driveToken = k.t; driveBitis = k.b; }
+} catch {}
+
+function driveArayuz() {
+  $('#drive-bagli').classList.toggle('gizli', !driveGecerli());
+  $('#drive-bagli-degil').classList.toggle('gizli', driveGecerli());
+}
+
+function gisYukle() {
+  return new Promise((res, rej) => {
+    if (window.google?.accounts?.oauth2) return res();
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = () => res(); s.onerror = () => rej(new Error('Google bağlantı kütüphanesi yüklenemedi'));
+    document.head.appendChild(s);
+  });
+}
+
+async function driveHazirla() {
+  driveArayuz();
+  if (AYAR.GOOGLE_CLIENT_ID.startsWith('BURAYA')) {
+    $('#drive-bagli-degil').innerHTML = '⚙️ Google Drive bağlantısı henüz ayarlanmadı.';
+    return;
+  }
+  if (driveGecerli()) fotolariYukle();
+  try {
+    await gisYukle();
+    if (!tokenClient) tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: AYAR.GOOGLE_CLIENT_ID,
+      scope: 'https://www.googleapis.com/auth/drive.file',
+      hint: AYAR.GOOGLE_HESAP,
+      callback: r => {
+        if (r.error) return toast('Drive bağlantısı yapılamadı: ' + r.error, true);
+        driveToken = r.access_token;
+        driveBitis = Date.now() + (Number(r.expires_in || 3600) - 120) * 1000;
+        try { sessionStorage.setItem('kasaDrive', JSON.stringify({ t: driveToken, b: driveBitis })); } catch {}
+        driveArayuz(); toast('Google Drive bağlandı'); fotolariYukle();
+      },
+      error_callback: () => toast('Google penceresi kapatıldı ya da engellendi', true)
+    });
+  } catch (err) { toast(err.message, true); }
+}
+$('#btn-drive-baglan').addEventListener('click', () => {
+  if (!tokenClient) return toast('Biraz bekle, Google bağlantısı hazırlanıyor...', true);
+  tokenClient.requestAccessToken();
+});
+
+async function driveIstek(url, secenek = {}) {
+  if (!driveGecerli()) { driveToken = null; driveArayuz(); throw new Error('Drive oturumu doldu, yeniden bağlan'); }
+  const r = await fetch(url, { ...secenek, headers: { ...(secenek.headers || {}), Authorization: 'Bearer ' + driveToken } });
+  if (r.status === 401) {
+    driveToken = null; try { sessionStorage.removeItem('kasaDrive'); } catch {}
+    driveArayuz(); throw new Error('Drive oturumu doldu, yeniden bağlan');
+  }
+  if (!r.ok) throw new Error('Drive hatası (' + r.status + ')');
+  return r;
+}
+
+async function klasorBul() {
+  if (driveKlasorId) return driveKlasorId;
+  const ad = AYAR.DRIVE_KLASOR.replace(/'/g, "\\'");
+  const q = encodeURIComponent(`mimeType='application/vnd.google-apps.folder' and name='${ad}' and trashed=false`);
+  const { files } = await (await driveIstek(`${DRIVE_API}/files?q=${q}&fields=files(id)&spaces=drive`)).json();
+  if (files.length) return (driveKlasorId = files[0].id);
+  const r = await driveIstek(`${DRIVE_API}/files?fields=id`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: AYAR.DRIVE_KLASOR, mimeType: 'application/vnd.google-apps.folder' })
+  });
+  return (driveKlasorId = (await r.json()).id);
+}
+
+function fotolariTemizle() {
+  fotoUrl.forEach(u => URL.revokeObjectURL(u)); fotoUrl.clear();
+  driveFotolar = []; $('#foto-izgara').innerHTML = '';
+}
+
+async function fotolariYukle() {
+  if (!ozelAcik || !driveGecerli()) return;
+  try {
+    const id = await klasorBul();
+    const q = encodeURIComponent(`'${id}' in parents and trashed=false and mimeType contains 'image/'`);
+    const { files } = await (await driveIstek(
+      `${DRIVE_API}/files?q=${q}&orderBy=createdTime desc&pageSize=500&fields=files(id,name,createdTime,webViewLink)`)).json();
+    if (!ozelAcik) return;
+    driveFotolar = files;
+    $('#foto-izgara').innerHTML = files.length
+      ? files.map(f => `<div class="foto" data-id="${f.id}">${fotoUrl.has(f.id) ? `<img src="${fotoUrl.get(f.id)}" alt="">` : '⏳'}</div>`).join('')
+      : '<div class="bilgi" style="grid-column:1/-1">Henüz fotoğraf yok.</div>';
+    // görselleri sırayla (aynı anda 4 tane) indir
+    const bekleyen = files.filter(f => !fotoUrl.has(f.id));
+    const isci = async () => {
+      while (bekleyen.length && ozelAcik) {
+        const f = bekleyen.shift();
+        try {
+          const blob = await (await driveIstek(`${DRIVE_API}/files/${f.id}?alt=media`)).blob();
+          if (!ozelAcik) return;
+          const u = URL.createObjectURL(blob); fotoUrl.set(f.id, u);
+          const kutu = $(`#foto-izgara .foto[data-id="${f.id}"]`);
+          if (kutu) kutu.innerHTML = `<img src="${u}" alt="">`;
+        } catch (err) {
+          const kutu = $(`#foto-izgara .foto[data-id="${f.id}"]`);
+          if (kutu) kutu.textContent = '⚠️';
+        }
+      }
+    };
+    await Promise.all([isci(), isci(), isci(), isci()]);
+  } catch (err) { toast(err.message, true); }
+}
+
+async function fotoKucult(dosya, enBuyuk = 1600) {
+  try {
+    const bmp = await createImageBitmap(dosya);
+    const oran = Math.min(1, enBuyuk / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * oran); c.height = Math.round(bmp.height * oran);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    return blob || dosya;
+  } catch { return dosya; }
+}
+
+async function fotolariGonder(dosyalar) {
+  dosyalar = dosyalar.filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name));
+  if (!dosyalar.length) return;
+  if (!driveGecerli()) { driveArayuz(); return toast('Önce Google Drive\'a bağlan', true); }
+  const alan = $('#foto-surukle'); const eski = alan.innerHTML; let ok = 0;
+  try {
+    const klasor = await klasorBul();
+    for (let i = 0; i < dosyalar.length; i++) {
+      alan.innerHTML = `⏳ Yükleniyor ${i + 1}/${dosyalar.length}...`;
+      const blob = await fotoKucult(dosyalar[i]);
+      const tur = blob.type || 'image/jpeg';
+      const uzanti = tur === 'image/jpeg' ? 'jpg' : (dosyalar[i].name.split('.').pop() || 'jpg');
+      const meta = { name: `foto_${new Date().toISOString().replace(/[:.]/g, '-')}_${i + 1}.${uzanti}`, parents: [klasor], mimeType: tur };
+      const sinir = 'kasa' + Math.random().toString(36).slice(2);
+      const govde = new Blob([
+        `--${sinir}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${sinir}\r\nContent-Type: ${tur}\r\n\r\n`,
+        blob, `\r\n--${sinir}--`]);
+      await driveIstek('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+        method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${sinir}` }, body: govde
+      });
+      ok++;
+    }
+  } catch (err) { toast(err.message, true); }
+  alan.innerHTML = eski;
+  if (ok) { toast(`${ok} fotoğraf Drive'a yüklendi`); fotolariYukle(); }
+}
+
+$('#foto-surukle').addEventListener('click', () => $('#foto-sec').click());
+$('#foto-surukle').addEventListener('dragover', e => { e.preventDefault(); e.currentTarget.classList.add('ustunde'); });
+$('#foto-surukle').addEventListener('dragleave', e => e.currentTarget.classList.remove('ustunde'));
+$('#foto-surukle').addEventListener('drop', e => {
+  e.preventDefault(); e.currentTarget.classList.remove('ustunde'); fotolariGonder([...e.dataTransfer.files]);
+});
+$('#foto-sec').addEventListener('change', e => { fotolariGonder([...e.target.files]); e.target.value = ''; });
+
+let acikFoto = null;
+$('#foto-izgara').addEventListener('click', e => {
+  const k = e.target.closest('.foto'); if (!k || !fotoUrl.has(k.dataset.id)) return;
+  acikFoto = driveFotolar.find(f => f.id === k.dataset.id);
+  $('#foto-buyuk').src = fotoUrl.get(acikFoto.id);
+  $('#foto-tarih').textContent = tarihYaz(acikFoto.createdTime);
+  $('#foto-drive').href = acikFoto.webViewLink || 'https://drive.google.com/';
+  $('#dlg-foto').showModal();
+});
+$('#foto-sil').addEventListener('click', async () => {
+  if (!acikFoto || !confirm('Bu fotoğraf silinsin mi? Drive\'da çöp kutusuna taşınır (30 gün içinde geri alınabilir).')) return;
+  try {
+    await driveIstek(`${DRIVE_API}/files/${acikFoto.id}`, {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true })
+    });
+    URL.revokeObjectURL(fotoUrl.get(acikFoto.id)); fotoUrl.delete(acikFoto.id);
+    $('#dlg-foto').close(); toast('Fotoğraf çöp kutusuna taşındı'); fotolariYukle();
+  } catch (err) { toast(err.message, true); }
+});
 
 baslat();
 </script>
