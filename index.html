@@ -728,7 +728,7 @@ function formAc({ baslik, alanlar, kayit = null, kaydetFn, silFn = null, kaydetM
         const tur = { para: 'number', number: 'number', date: 'date', tel: 'tel', email: 'email', url: 'url' }[a.t] || 'text';
         const adim = a.t === 'para' ? ' step="0.01" min="0" inputmode="decimal"' : a.t === 'number' ? ' step="any" inputmode="decimal"' : '';
         const liste = a.dl ? ` list="${dlId(a.k)}"` : '';
-        giris = `<input id="${id}" type="${tur}" value="${kacis(d)}"${adim}${z}${ph}${liste}>` +
+        giris = `<input id="${id}" type="${tur}" value="${kacis(d)}"${adim}${z}${ph}${liste}${a.kapaliOneri ? ' autocomplete="off"' : ''}>` +
           (a.dl ? `<datalist id="${dlId(a.k)}">${[...new Set(a.dl())].filter(Boolean).map(o => `<option value="${kacis(o)}">`).join('')}</datalist>` : '');
       }
     }
@@ -1308,8 +1308,6 @@ SAYFALAR.raporlar = async kap => {
 /* ================================================================
    BÜTÇE
    ================================================================ */
-const GIDER_KAT = ['Kira', 'Market', 'Faturalar', 'Yakıt / Ulaşım', 'Araç', 'Kredi / Borç', 'Sağlık', 'Yeme-içme', 'Giyim', 'Eğlence', 'Abonelikler', 'Eğitim', 'Hediye', 'Diğer'];
-const GELIR_KAT = ['Maaş', 'Ek gelir', 'Prim', 'Kira geliri', 'Diğer'];
 function butceAy(ym) {
   const kalemler = (veri.butce || []).filter(r => r.sabit
     ? String(r.tarih).slice(0, 7) <= ym && (!r.bitis || String(r.bitis).slice(0, 7) >= ym)
@@ -1362,7 +1360,7 @@ SAYFALAR.butce = async kap => {
     alanlar: [
       { k: 'tur', e: 'Tür', t: 'tur', s: [['gider', 'Gider', 'gider', 'down'], ['gelir', 'Gelir', 'gelir', 'up']], v: tur },
       { k: 'tutar', e: 'Tutar (₺)', t: 'para', z: 1 },
-      { k: 'kategori', e: 'Kategori', dl: () => [...GIDER_KAT, ...GELIR_KAT, ...(veri.butce || []).map(x => x.kategori)], v: tur === 'gelir' ? 'Maaş' : '' },
+      { k: 'kategori', e: 'Kategori', y: 'Kendin yaz', kapaliOneri: 1 },
       { k: 'tarih', e: 'Tarih', t: 'date', z: 1, v: () => ay === buAy() ? yerelTarih() : ay + '-01' },
       { k: 'aciklama', e: 'Açıklama', g: 1, y: 'ör. Elektrik faturası' },
       { k: 'sabit', e: 'Her ay tekrarlanan (kira, fatura, abonelik, maaş gibi)', t: 'check' }],
