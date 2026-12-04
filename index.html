@@ -793,9 +793,9 @@ function uygulamayaGec(u) {
    ================================================================ */
 const BOLUMLER = {
   firma: { ad: 'Firmam', ikon: 'building', sayfalar: [
-    ['musteriler', 'Müşteriler', 'users'], ['gorusmeler', 'Görüşmeler', 'chat'], ['teklifler', 'Teklifler', 'file'],
-    ['isler', 'İş Takibi', 'check'], ['cari', 'Cari & Tahsilat', 'receipt'], ['satinalma', 'Satınalma', 'cart'],
-    ['tedarikciler', 'Tedarikçiler', 'truck'], ['raporlar', 'Raporlar', 'chart']] },
+    ['musteriler', 'Müşteriler', 'users'], ['tedarikciler', 'Tedarikçiler', 'truck'], ['gorusmeler', 'Görüşmeler', 'chat'],
+    ['teklifler', 'Teklifler', 'file'], ['isler', 'İş Takibi', 'check'], ['cari', 'Cari & Tahsilat', 'receipt'],
+    ['satinalma', 'Satınalma', 'cart'], ['raporlar', 'Raporlar', 'chart']] },
   kisisel: { ad: 'Kişisel', ikon: 'user', sayfalar: [
     ['butce', 'Bütçe', 'wallet'], ['uygulamalar', 'Uygulamalarım', 'box'], ['sifreler', 'Hesap Şifrelerim', 'key'],
     ['notlar', 'Önemli Notlar', 'note'], ['ozel', 'Gökçe & Servet', 'heart']] }
@@ -2524,7 +2524,7 @@ async function anaSayfa(kap) {
   kap.innerHTML = `
     <div class="karsilama"><h1>${selam} 👋</h1><p>${new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${O.length ? ` · Ajandanda <b style="color:var(--text)">${O.filter(x => x.tarih <= bugun).length}</b> bekleyen iş var` : ''}</p>
       <div class="hizli-eylemler">
-        <button data-h="teklif">${ico('file')}Yeni Teklif</button><button data-h="musteri">${ico('users')}Müşteri</button><button data-h="gorusme">${ico('chat')}Görüşme</button>
+        <button data-h="teklif">${ico('file')}Yeni Teklif</button><button data-h="musteri">${ico('users')}Müşteri</button><button data-h="tedarikci">${ico('truck')}Tedarikçi</button><button data-h="gorusme">${ico('chat')}Görüşme</button>
         <button data-h="cari">${ico('receipt')}Fatura / Tahsilat</button><button data-h="gorev">${ico('check')}Görev</button><button class="k" data-h="gider">${ico('wallet')}Gider</button>
       </div></div>
     <div class="bolum-kartlar">
@@ -2576,6 +2576,7 @@ async function anaSayfa(kap) {
    ================================================================ */
 const HIZLI = {
   musteri: ['Müşteri', 'users', () => varlikFormu('musteriler')],
+  tedarikci: ['Tedarikçi', 'truck', () => varlikFormu('tedarikciler')],
   teklif: ['Teklif', 'file', () => teklifDiyaloguAc(null)],
   gorusme: ['Görüşme kaydı', 'chat', () => varlikFormu('gorusmeler')],
   is: ['İş', 'briefcase', () => varlikFormu('isler')],
@@ -2588,7 +2589,7 @@ const HIZLI = {
 };
 function hizliMenuCiz() {
   const g = (bas, l) => `<div class="grup">${bas}</div>` + l.map(k => `<button data-hz="${k}">${ico(HIZLI[k][1])}${HIZLI[k][0]}</button>`).join('');
-  const firma = g('Firmam', ['teklif', 'musteri', 'gorusme', 'is', 'cari', 'satinalma']), kis = g('Kişisel', ['gider', 'gelir', 'gorev', 'not']);
+  const firma = g('Firmam', ['teklif', 'musteri', 'tedarikci', 'gorusme', 'is', 'cari', 'satinalma']), kis = g('Kişisel', ['gider', 'gelir', 'gorev', 'not']);
   $('#hizli-liste').innerHTML = sonBolum === 'kisisel' ? kis + firma : firma + kis;
 }
 $('#btn-hizli').addEventListener('click', e => { e.stopPropagation(); $('#hizli-menu').classList.toggle('acik'); });
