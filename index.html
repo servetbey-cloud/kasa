@@ -15,28 +15,35 @@
 <style>
 /* ======================= TEMA ======================= */
 :root{
-  --r:12px;--r-sm:8px;--gecis:.15s ease;
+  --r:14px;--r-sm:9px;--gecis:.16s ease;
   --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 [data-tema="koyu"]{
-  --bg:#0e1116;--bg2:#12161d;--panel:#161b23;--panel2:#1c222c;--hover:#212834;--line:#252d3a;--line2:#2f3847;
-  --text:#e3e6eb;--text2:#c2c8d2;--muted:#8a94a6;--soluk:#5f6a7d;
-  --accent:#6b8cff;--accent2:#8aa4ff;--accent-bg:rgba(107,140,255,.12);--accent-text:#fff;
-  --ok:#43b88c;--ok-bg:rgba(67,184,140,.13);--warn:#e2a64e;--warn-bg:rgba(226,166,78,.13);
-  --err:#e46f6f;--err-bg:rgba(228,111,111,.12);--info:#5fb0e8;--info-bg:rgba(95,176,232,.12);
-  --golge:0 10px 30px rgba(0,0,0,.35);--golge-sm:0 1px 2px rgba(0,0,0,.3);
+  --bg:#0a0f1f;--bg2:#0e1428;--panel:#121a32;--panel2:#18213e;--hover:#1c2647;--line:#202a4b;--line2:#2b3760;
+  --text:#e9edf9;--text2:#c3cbe6;--muted:#8b96bc;--soluk:#5d6993;
+  --a1:#7286ff;--a1h:#93a2ff;--a2:#27c4a6;--a2h:#55dac0;--ab:16%;
+  --marka1:linear-gradient(135deg,#6a7dff 0%,#a26bff 100%);--marka2:linear-gradient(135deg,#1fbf9f 0%,#3b8cff 100%);
+  --ok:#3ccf91;--ok-bg:rgba(60,207,145,.14);--warn:#f5b54c;--warn-bg:rgba(245,181,76,.14);
+  --err:#f46e80;--err-bg:rgba(244,110,128,.14);--info:#4db5f7;--info-bg:rgba(77,181,247,.14);--mor:#b28bff;--mor-bg:rgba(178,139,255,.15);
+  --golge:0 18px 50px -12px rgba(0,0,0,.6);--golge-sm:0 1px 2px rgba(0,0,0,.35);
+  --yan-bg:linear-gradient(180deg,#0f1631 0%,#0b1022 100%);
   color-scheme:dark;
 }
 [data-tema="acik"]{
-  --bg:#f4f5f7;--bg2:#ffffff;--panel:#ffffff;--panel2:#f3f5f8;--hover:#eef1f5;--line:#e4e7ec;--line2:#d5dae1;
-  --text:#1b2230;--text2:#3a4456;--muted:#687385;--soluk:#98a2b3;
-  --accent:#3e6be0;--accent2:#2f5bcc;--accent-bg:rgba(62,107,224,.09);--accent-text:#fff;
-  --ok:#16936a;--ok-bg:rgba(22,147,106,.1);--warn:#b7791f;--warn-bg:rgba(183,121,31,.1);
-  --err:#d14b4b;--err-bg:rgba(209,75,75,.09);--info:#2b84c4;--info-bg:rgba(43,132,196,.09);
-  --golge:0 10px 30px rgba(16,24,40,.12);--golge-sm:0 1px 2px rgba(16,24,40,.06);
+  --bg:#f3f5fb;--bg2:#ffffff;--panel:#ffffff;--panel2:#f2f4fa;--hover:#eef1fa;--line:#e4e8f2;--line2:#d4daea;
+  --text:#131a33;--text2:#39425f;--muted:#69728f;--soluk:#9aa2bd;
+  --a1:#4b5ad8;--a1h:#3b49c4;--a2:#0e9a8a;--a2h:#0b8275;--ab:11%;
+  --marka1:linear-gradient(135deg,#5466ff 0%,#9156f5 100%);--marka2:linear-gradient(135deg,#0fae96 0%,#2f7cf0 100%);
+  --ok:#0f9468;--ok-bg:rgba(15,148,104,.1);--warn:#c27a0e;--warn-bg:rgba(194,122,14,.11);
+  --err:#d9445a;--err-bg:rgba(217,68,90,.09);--info:#1f7fc7;--info-bg:rgba(31,127,199,.1);--mor:#7c4dde;--mor-bg:rgba(124,77,222,.1);
+  --golge:0 18px 50px -14px rgba(20,30,70,.22);--golge-sm:0 1px 2px rgba(20,30,70,.06);
+  --yan-bg:#ffffff;
   color-scheme:light;
 }
+body{--accent:var(--a1);--accent2:var(--a1h);--marka:var(--marka1)}
+body[data-bolum="kisisel"]{--accent:var(--a2);--accent2:var(--a2h);--marka:var(--marka2)}
+body,body[data-bolum]{--accent-bg:color-mix(in srgb,var(--accent) var(--ab),transparent);--accent-text:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -48,8 +55,9 @@ svg.i{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:10px;border:2px solid var(--bg)}
 
 /* ======================= ORTAK BİLEŞENLER ======================= */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:var(--r-sm);border:1px solid transparent;background:var(--accent);color:var(--accent-text);font-weight:600;font-size:13.5px;cursor:pointer;transition:background var(--gecis),border-color var(--gecis),opacity var(--gecis);white-space:nowrap;user-select:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:var(--r-sm);border:1px solid transparent;background:var(--accent);color:var(--accent-text);font-weight:600;font-size:13.5px;cursor:pointer;transition:background var(--gecis),border-color var(--gecis),opacity var(--gecis),box-shadow var(--gecis);white-space:nowrap;user-select:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px -8px var(--accent)}
 .btn:hover{background:var(--accent2)}
+.btn.ikincil,.btn.hayalet,.btn.tehlike{box-shadow:none}
 .btn:disabled{opacity:.55;cursor:wait}
 .btn.ikincil{background:var(--panel);border-color:var(--line2);color:var(--text)}
 .btn.ikincil:hover{background:var(--hover)}
@@ -76,6 +84,7 @@ label.etk{display:block;font-size:12.5px;font-weight:500;color:var(--muted);marg
 .bos{text-align:center;color:var(--muted);padding:44px 16px;border:1px dashed var(--line2);border-radius:var(--r);font-size:13.5px}
 .bos b{color:var(--text2)}
 .kart{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--golge-sm)}
+[data-tema="koyu"] .kart{background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 60%),var(--panel)}
 .sira{display:flex;gap:8px;align-items:center}
 .iki{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .iki .g{grid-column:1/-1}
@@ -84,9 +93,9 @@ label.etk{display:block;font-size:12.5px;font-weight:500;color:var(--muted);marg
 #toast.hata{border-color:var(--err);color:var(--err)}
 
 /* ======================= GİRİŞ ======================= */
-#giris{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(900px 500px at 50% -10%,var(--accent-bg),transparent),var(--bg)}
+#giris{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(700px 420px at 15% 0%,color-mix(in srgb,var(--a1) 22%,transparent),transparent),radial-gradient(700px 420px at 90% 100%,color-mix(in srgb,var(--a2) 18%,transparent),transparent),var(--bg)}
 .giris-kutu{width:100%;max-width:380px;padding:34px 30px;border-radius:16px}
-.logo-kutu{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.logo-kutu{width:46px;height:46px;border-radius:13px;background:var(--marka);box-shadow:0 8px 22px -8px var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .logo-kutu svg.i{width:24px;height:24px}
 .giris-kutu h1{text-align:center;font-size:20px;font-weight:700;letter-spacing:-.01em}
 .giris-kutu .alt{text-align:center;color:var(--muted);font-size:13px;margin:4px 0 8px}
@@ -95,7 +104,7 @@ label.etk{display:block;font-size:12.5px;font-weight:500;color:var(--muted);marg
 
 /* ======================= İSKELET ======================= */
 #uygulama{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
-#yan{position:sticky;top:0;height:100vh;background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;overflow-y:auto}
+#yan{position:sticky;top:0;height:100vh;background:var(--yan-bg);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;overflow-y:auto}
 .marka{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;cursor:pointer}
 .marka .logo-kutu{width:32px;height:32px;border-radius:9px;margin:0}
 .marka .logo-kutu svg.i{width:17px;height:17px}
@@ -108,8 +117,12 @@ label.etk{display:block;font-size:12.5px;font-weight:500;color:var(--muted);marg
 .menu-baslik{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--soluk);padding:10px 10px 6px}
 #menu a{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;color:var(--text2);font-weight:500;font-size:13.5px;transition:background var(--gecis),color var(--gecis);margin-bottom:1px}
 #menu a:hover{background:var(--hover);color:var(--text)}
-#menu a.aktif{background:var(--accent-bg);color:var(--accent2)}
-#menu a .sayac{margin-left:auto;font-size:11.5px;color:var(--soluk);font-weight:600}
+#menu a{position:relative}
+#menu a.aktif{background:var(--accent-bg);color:var(--accent2);font-weight:600}
+#menu a.aktif::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+#menu .ayrac{height:1px;background:var(--line);margin:10px 6px}
+#menu a .sayac{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;background:var(--panel2);color:var(--muted)}
+#menu a .sayac.kirmizi{background:var(--err-bg);color:var(--err)}
 .yan-alt{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:6px}
 .yan-alt .eposta{flex:1;min-width:0;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:6px}
 #perde{display:none}
@@ -139,11 +152,14 @@ label.etk{display:block;font-size:12.5px;font-weight:500;color:var(--muted);marg
 
 /* İstatistik kutuları */
 .ozet{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
-.stat{padding:15px 16px}
-.stat .e{font-size:12px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:6px}
+.stat{padding:15px 16px;position:relative;overflow:hidden}
+.stat .e{font-size:12.5px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:9px}
+.stat .ic{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-bg);color:var(--accent2);flex-shrink:0}
+.stat .ic svg.i{width:16px;height:16px}
+.stat .ic.yesil{background:var(--ok-bg);color:var(--ok)}.stat .ic.kirmizi{background:var(--err-bg);color:var(--err)}.stat .ic.sari{background:var(--warn-bg);color:var(--warn)}.stat .ic.mor{background:var(--mor-bg);color:var(--mor)}.stat .ic.acik-mavi{background:var(--info-bg);color:var(--info)}
 .stat .d{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .stat .a{font-size:12px;color:var(--soluk);margin-top:2px}
-.d.yesil{color:var(--ok)}.d.kirmizi{color:var(--err)}
+.d.yesil{color:var(--ok)}.d.kirmizi{color:var(--err)}.d.sari{color:var(--warn)}
 
 /* Liste satırları */
 .liste{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
@@ -167,7 +183,7 @@ label.etk{display:block;font-size:12.5px;font-weight:500;color:var(--muted);marg
 /* Dialog */
 dialog{margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line2);border-radius:14px;padding:0;width:min(560px,94vw);max-height:90vh;box-shadow:var(--golge)}
 dialog.genis{width:min(920px,96vw)}
-dialog::backdrop{background:rgba(5,8,12,.55);backdrop-filter:blur(2px)}
+dialog::backdrop{background:rgba(4,7,20,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .dlg-bas{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
 .dlg-bas h3{font-size:16px;font-weight:700}
 .dlg-govde{padding:6px 20px 20px;overflow-y:auto;max-height:calc(90vh - 130px)}
@@ -178,11 +194,13 @@ dialog::backdrop{background:rgba(5,8,12,.55);backdrop-filter:blur(2px)}
 .karsilama p{color:var(--muted);margin-top:4px}
 .bolum-kartlar{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
 .bolum-kart{padding:24px;cursor:pointer;transition:border-color var(--gecis),transform var(--gecis);position:relative;overflow:hidden}
-.bolum-kart:hover{border-color:var(--accent);transform:translateY(-1px)}
+.bolum-kart:hover{transform:translateY(-2px);box-shadow:var(--golge)}
+.bolum-kart.firma{--k:var(--a1);--km:var(--marka1)}.bolum-kart.kisisel{--k:var(--a2);--km:var(--marka2)}
+.bolum-kart:hover{border-color:color-mix(in srgb,var(--k) 55%,transparent)}
+.bolum-kart::after{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 28%,transparent),transparent);pointer-events:none}
 .bolum-kart .bk-ust{display:flex;align-items:center;gap:14px}
-.bolum-kart .bk-ikon{width:48px;height:48px;border-radius:12px;background:var(--accent-bg);color:var(--accent2);display:flex;align-items:center;justify-content:center}
+.bolum-kart .bk-ikon{width:50px;height:50px;border-radius:14px;background:var(--km);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -10px var(--k)}
 .bolum-kart .bk-ikon svg.i{width:24px;height:24px}
-.bolum-kart.kisisel .bk-ikon{background:var(--ok-bg);color:var(--ok)}
 .bolum-kart h2{font-size:19px;font-weight:700}
 .bolum-kart .bk-alt{color:var(--muted);font-size:13px}
 .bk-statlar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 16px}
@@ -222,14 +240,14 @@ dialog::backdrop{background:rgba(5,8,12,.55);backdrop-filter:blur(2px)}
 .cubuk-grafik{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:10px}
 .cubuk-grafik .sutun{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
 .cubuk-grafik .cubuklar{display:flex;gap:2px;align-items:flex-end;height:100%;width:100%;justify-content:center}
-.cubuk-grafik .c{width:42%;max-width:16px;border-radius:4px 4px 0 0;background:var(--accent);min-height:2px;transition:height .3s}
-.cubuk-grafik .c.b{background:var(--ok)}
+.cubuk-grafik .c{width:42%;max-width:16px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--accent2),var(--accent));min-height:2px;transition:height .3s}
+.cubuk-grafik .c.b{background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 70%,#fff),var(--ok))}
 .cubuk-grafik .ay{font-size:10.5px;color:var(--soluk)}
 .yatay{display:flex;flex-direction:column;gap:11px}
 .yatay .y-sat{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;font-size:13px}
 .yatay .y-ad{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2)}
 .yatay .y-bar{height:8px;background:var(--panel2);border-radius:6px;overflow:hidden}
-.yatay .y-bar i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.yatay .y-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px}
 .yatay .y-d{font-variant-numeric:tabular-nums;font-weight:600;font-size:12.5px;white-space:nowrap}
 .lejant{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px}
 .lejant i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -295,6 +313,118 @@ dialog::backdrop{background:rgba(5,8,12,.55);backdrop-filter:blur(2px)}
 .bolum-baslik{font-size:15px;font-weight:600;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
 .gizli-sifre{font-family:var(--mono);letter-spacing:1px}
 
+
+/* ======================= ÜST ÇUBUK: ARAMA / HIZLI EKLE ======================= */
+.ara-btn{display:inline-flex;align-items:center;gap:9px;height:36px;min-width:240px;padding:0 10px 0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--soluk);font-size:13px;cursor:pointer;transition:border-color var(--gecis),background var(--gecis)}
+.ara-btn:hover{border-color:var(--accent);color:var(--muted)}
+.ara-btn svg.i{width:16px;height:16px}
+.ara-btn kbd,.kbd{margin-left:auto;font:600 11px var(--font);padding:2px 6px;border-radius:6px;background:var(--panel2);border:1px solid var(--line2);color:var(--muted)}
+.hizli-menu{position:relative}
+.hizli-liste{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;padding:6px;border-radius:12px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--golge);z-index:40;display:none}
+.hizli-menu.acik .hizli-liste{display:block}
+.hizli-liste button{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--text2);font-size:13.5px;cursor:pointer;text-align:left}
+.hizli-liste button:hover{background:var(--hover);color:var(--text)}
+.hizli-liste .grup{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soluk);padding:8px 10px 4px}
+
+/* Komut paleti */
+#dlg-ara{width:min(640px,94vw);margin-top:10vh;margin-bottom:auto}
+.ara-ust{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ara-ust svg.i{color:var(--soluk)}
+.ara-ust input{border:0;background:transparent;box-shadow:none!important;padding:4px 0;font-size:16px}
+#ara-sonuc{max-height:min(60vh,520px);overflow-y:auto;padding:6px}
+#ara-sonuc .grup{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soluk);padding:10px 10px 4px}
+#ara-sonuc a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:9px;color:var(--text);cursor:pointer}
+#ara-sonuc a .ik{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--panel2);color:var(--muted);flex-shrink:0}
+#ara-sonuc a .ik svg.i{width:15px;height:15px}
+#ara-sonuc a .m{font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ara-sonuc a .a{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ara-sonuc a .y{min-width:0;flex:1}
+#ara-sonuc a.secili,#ara-sonuc a:hover{background:var(--accent-bg)}
+#ara-sonuc a.secili .ik{background:var(--accent);color:#fff}
+#ara-sonuc .bos{border:0;padding:30px}
+.ara-alt{display:flex;gap:14px;padding:10px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--soluk)}
+
+/* ======================= ANA SAYFA PANELİ ======================= */
+.hizli-eylemler{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hizli-eylemler button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--text2);font-weight:600;font-size:13px;cursor:pointer;transition:all var(--gecis)}
+.hizli-eylemler button:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
+.hizli-eylemler button svg.i{width:16px;height:16px;color:var(--accent2)}
+.hizli-eylemler button.k svg.i{color:var(--a2h)}
+.panel-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px;align-items:start}
+.panel-kart{padding:18px}
+.panel-kart h3{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.panel-kart h3 .sag{margin-left:auto;font-size:12.5px;font-weight:500}
+.ajanda-liste{display:flex;flex-direction:column;gap:2px}
+.ag{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;cursor:pointer;transition:background var(--gecis)}
+.ag:hover{background:var(--hover)}
+.ag .nokta{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:var(--accent)}
+.ag .y{flex:1;min-width:0}
+.ag .m{font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ag .a{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.ag .t{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.ag .t.gec{color:var(--err)}.ag .t.bugun{color:var(--warn)}
+.ag input[type=checkbox]{width:18px;height:18px;cursor:pointer}
+.ag.bitti .m{text-decoration:line-through;color:var(--soluk)}
+.ag-gun{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soluk);padding:12px 10px 4px}
+.ag-gun:first-child{padding-top:2px}
+.tur-is{background:var(--a1)!important}.tur-gorusme{background:var(--info)!important}.tur-teklif{background:var(--mor)!important}.tur-fatura{background:var(--warn)!important}.tur-gorev{background:var(--ok)!important}.tur-kisisel{background:#ec6fb6!important}
+.mini-statlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+
+/* ======================= AJANDA / TAKVİM ======================= */
+.ajanda-duzen{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+.takvim{padding:14px}
+.takvim-bas{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.takvim-bas b{font-size:15px;flex:1}
+.takvim-izgara{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.takvim-izgara .gb{font-size:11px;font-weight:700;color:var(--soluk);text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:.04em}
+.gun{min-height:84px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);padding:5px 6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;overflow:hidden;transition:border-color var(--gecis)}
+.gun:hover{border-color:var(--line2)}
+.gun.disi{opacity:.4}
+.gun .no{font-size:12px;font-weight:600;color:var(--muted)}
+.gun.bugun{border-color:var(--accent);background:var(--accent-bg)}
+.gun.bugun .no{color:var(--accent2)}
+.gun.secili{box-shadow:0 0 0 2px var(--accent)}
+.gun .o{font-size:10.5px;line-height:1.25;padding:2px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-weight:600}
+.gun .fazla{font-size:10.5px;color:var(--muted);font-weight:600}
+.lejant2{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:11.5px;color:var(--muted)}
+.lejant2 span{display:inline-flex;align-items:center;gap:6px}
+.lejant2 i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+/* ======================= MÜŞTERİ KARTI ======================= */
+.geri{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin-bottom:12px;cursor:pointer}
+.geri:hover{color:var(--text)}
+.detay-bas{padding:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.detay-bas::after{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-bg),transparent);pointer-events:none}
+.detay-bas .avatar{width:56px;height:56px;border-radius:15px;font-size:19px}
+.detay-bas h1{font-size:21px;font-weight:700;letter-spacing:-.015em}
+.detay-bas .alt{color:var(--muted);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+.detay-bas .alt a,.detay-bas .alt span{display:inline-flex;align-items:center;gap:5px}
+.detay-bas .alt svg.i{width:14px;height:14px}
+.detay-bas .eylem{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.sekmeler{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 14px;overflow-x:auto}
+.sekmeler button{height:38px;padding:0 14px;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13.5px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.sekmeler button:hover{color:var(--text)}
+.sekmeler button.aktif{color:var(--accent2);border-bottom-color:var(--accent)}
+.sekmeler .n{font-size:11px;background:var(--panel2);padding:1px 7px;border-radius:9px;color:var(--muted)}
+.zaman{position:relative;padding-left:26px}
+.zaman::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.zo{position:relative;padding:0 0 16px}
+.zo .zn{position:absolute;left:-26px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--panel);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent2)}
+.zo .zn svg.i{width:11px;height:11px;stroke-width:2.4}
+.zo .zk{padding:12px 14px}
+.zo .zk .bas{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;flex-wrap:wrap}
+.zo .zk .bas .islem{margin-left:auto;display:flex;gap:2px}
+.zo .zk .met{color:var(--text2);font-size:13px;margin-top:6px;white-space:pre-wrap;line-height:1.5}
+.zo .zk .alt{color:var(--muted);font-size:12px;margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+.zo .zk .alt span{display:inline-flex;align-items:center;gap:5px}.zo .zk .alt svg.i{width:13px;height:13px}
+.bakiye-pos{color:var(--err)}.bakiye-neg{color:var(--ok)}
+.tablo-basit{width:100%;border-collapse:collapse;font-size:13.5px}
+.tablo-basit th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.tablo-basit td{padding:10px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tablo-basit tr:last-child td{border-bottom:0}
+.tablo-basit .r{text-align:right}
+.tablo-basit tr:hover td{background:var(--hover)}
+
 /* ======================= MOBİL ======================= */
 @media (max-width:900px){
   #uygulama{grid-template-columns:1fr}
@@ -305,7 +435,12 @@ dialog::backdrop{background:rgba(5,8,12,.55);backdrop-filter:blur(2px)}
   #btn-menu{display:inline-flex}
   #ust{padding:0 14px;padding-top:env(safe-area-inset-top);height:calc(56px + env(safe-area-inset-top))}
   #icerik{padding:18px 14px 70px}
-  .bolum-kartlar,.rapor-grid,.butce-grid,.not-duzen{grid-template-columns:1fr}
+  .bolum-kartlar,.rapor-grid,.butce-grid,.not-duzen,.panel-grid,.ajanda-duzen{grid-template-columns:1fr}
+  .mobil-gizle{display:none}
+  .ara-btn{min-width:0;width:36px;padding:0;justify-content:center}.ara-btn .ara-metin,.ara-btn kbd{display:none}
+  .gun{min-height:52px;padding:4px}.gun .o{font-size:0;height:6px;padding:0;border-radius:3px}.gun .fazla{font-size:9.5px}
+  .detay-bas .eylem{margin-left:0;width:100%}
+  .tablo-kap.genis-tablo{overflow-x:auto}
   .klasor-liste{position:static}
   .iki{grid-template-columns:1fr}
   .satir{flex-wrap:wrap;gap:10px 12px;padding:12px 14px}
@@ -354,6 +489,7 @@ dialog::backdrop{background:rgba(5,8,12,.55);backdrop-filter:blur(2px)}
     <nav id="menu"></nav>
     <div class="yan-alt">
       <span class="eposta" id="kullanici-eposta"></span>
+      <button class="btn hayalet ikon kucuk" id="btn-yedek" title="Tüm verilerimin yedeğini indir" data-ikon="download"></button>
       <button class="btn hayalet ikon kucuk" id="btn-tema" title="Tema değiştir"></button>
       <button class="btn hayalet ikon kucuk" id="btn-cikis" title="Çıkış yap" data-ikon="logout"></button>
     </div>
@@ -364,6 +500,11 @@ dialog::backdrop{background:rgba(5,8,12,.55);backdrop-filter:blur(2px)}
       <button class="btn hayalet ikon" id="btn-menu" data-ikon="menu" title="Menü"></button>
       <div class="yol" id="yol"></div>
       <div class="bosluk"></div>
+      <button class="ara-btn" id="btn-ara" title="Ara (Ctrl+K)"><span data-ikon="search"></span><span class="ara-metin">Her yerde ara...</span><kbd>Ctrl K</kbd></button>
+      <div class="hizli-menu" id="hizli-menu">
+        <button class="btn" id="btn-hizli" title="Hızlı ekle"><span data-ikon="plus"></span><span class="mobil-gizle">Ekle</span></button>
+        <div class="hizli-liste" id="hizli-liste"></div>
+      </div>
     </header>
     <div id="icerik"></div>
   </main>
@@ -447,6 +588,13 @@ dialog::backdrop{background:rgba(5,8,12,.55);backdrop-filter:blur(2px)}
   </div>
 </dialog>
 
+<!-- Hızlı arama -->
+<dialog id="dlg-ara">
+  <div class="ara-ust"><span data-ikon="search"></span><input id="ara-girdi" placeholder="Müşteri, teklif, iş, not, görüşme ara..." autocomplete="off"><span class="kbd">Esc</span></div>
+  <div id="ara-sonuc"></div>
+  <div class="ara-alt"><span>↑ ↓ seç</span><span>Enter aç</span><span>Esc kapat</span></div>
+</dialog>
+
 <input type="file" id="foto-sec" accept="image/*" multiple class="gizli">
 <div id="toast"></div>
 <script>
@@ -518,7 +666,16 @@ const IKON = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.5"/>',
-  stop: '<rect x="5" y="5" width="14" height="14" rx="2"/>'
+  stop: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+  zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>'
 };
 const ico = (ad, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24">${IKON[ad] || ''}</svg>`;
 function ikonlariDoldur(kok = document) {
@@ -560,7 +717,8 @@ const veri = {};
 const SIRALAMA = {
   musteriler: ['firma', true], tedarikciler: ['firma', true], teklifler: ['tarih', false],
   satinalmalar: ['tarih', false], isler: ['olusturma', false], butce: ['tarih', false],
-  notlar: ['guncelleme', false], not_klasorleri: ['ad', true], uygulamalar: ['olusturma', false]
+  notlar: ['guncelleme', false], not_klasorleri: ['ad', true], uygulamalar: ['olusturma', false],
+  gorusmeler: ['tarih', false], cari_hareketler: ['tarih', false], gorevler: ['olusturma', false]
 };
 async function yukle(tablo, zorla = false) {
   if (veri[tablo] && !zorla) return veri[tablo];
@@ -610,13 +768,14 @@ function temaButonu() {
   const koyu = document.documentElement.dataset.tema === 'koyu';
   $('#btn-tema').innerHTML = ico(koyu ? 'sun' : 'moon');
   $('#btn-tema').title = koyu ? 'Açık temaya geç' : 'Koyu temaya geç';
-  document.querySelector('meta[name=theme-color]').content = koyu ? '#0e1116' : '#f4f5f7';
+  document.querySelector('meta[name=theme-color]').content = koyu ? '#0a0f1f' : '#f3f5fb';
 }
 $('#btn-tema').addEventListener('click', () => {
   const yeni = document.documentElement.dataset.tema === 'koyu' ? 'acik' : 'koyu';
   document.documentElement.dataset.tema = yeni;
   try { localStorage.setItem('kasaTema', yeni); } catch {}
   temaButonu();
+  if (kullanici) yonlendir();
 });
 $$('[data-kapat]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 
@@ -634,8 +793,9 @@ function uygulamayaGec(u) {
    ================================================================ */
 const BOLUMLER = {
   firma: { ad: 'Firmam', ikon: 'building', sayfalar: [
-    ['musteriler', 'Müşteriler', 'users'], ['tedarikciler', 'Tedarikçiler', 'truck'], ['teklifler', 'Teklifler', 'file'],
-    ['satinalma', 'Satınalma', 'cart'], ['isler', 'İş Takibi', 'check'], ['raporlar', 'Raporlar', 'chart']] },
+    ['musteriler', 'Müşteriler', 'users'], ['gorusmeler', 'Görüşmeler', 'chat'], ['teklifler', 'Teklifler', 'file'],
+    ['isler', 'İş Takibi', 'check'], ['cari', 'Cari & Tahsilat', 'receipt'], ['satinalma', 'Satınalma', 'cart'],
+    ['tedarikciler', 'Tedarikçiler', 'truck'], ['raporlar', 'Raporlar', 'chart']] },
   kisisel: { ad: 'Kişisel', ikon: 'user', sayfalar: [
     ['butce', 'Bütçe', 'wallet'], ['uygulamalar', 'Uygulamalarım', 'box'], ['sifreler', 'Hesap Şifrelerim', 'key'],
     ['notlar', 'Önemli Notlar', 'note'], ['ozel', 'Gökçe & Servet', 'heart']] }
@@ -647,36 +807,62 @@ let sonBolum = (() => { try { return localStorage.getItem('kasaBolum') || 'firma
 function git(yol) { if (location.hash !== '#/' + yol) location.hash = '#/' + yol; else yonlendir(); }
 window.addEventListener('hashchange', yonlendir);
 
+const GENEL_SAYFALAR = { ajanda: ['Ajanda', 'calendar'] };
+let bekleyen = null;   // sayfa açıldıktan sonra yapılacak iş: { ara: 'metin' } ya da { tikla: 'seçici' }
 async function yonlendir() {
   if (!kullanici) return;
-  const [bolum = '', sayfa = ''] = location.hash.replace(/^#\/?/, '').split('/');
+  const [bolum = '', sayfa = '', id = ''] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   const onceki = aktifRota;
-  aktifRota = { bolum: BOLUMLER[bolum] ? bolum : '', sayfa: BOLUMLER[bolum] && SAYFALAR[sayfa] ? sayfa : '' };
+  aktifRota = GENEL_SAYFALAR[bolum] ? { bolum: '', sayfa: bolum, id: '' }
+    : { bolum: BOLUMLER[bolum] ? bolum : '', sayfa: BOLUMLER[bolum] && SAYFALAR[sayfa] ? sayfa : '', id };
   if (aktifRota.bolum) { sonBolum = aktifRota.bolum; try { localStorage.setItem('kasaBolum', sonBolum); } catch {} }
   if (onceki.sayfa === 'ozel' && aktifRota.sayfa !== 'ozel' && ozelAcik) ozelKilitle(true);
   document.body.classList.remove('menu-acik');
   menuCiz();
   const kap = $('#icerik');
   if (aktifRota.bolum && !aktifRota.sayfa) { git(aktifRota.bolum + '/' + BOLUMLER[aktifRota.bolum].sayfalar[0][0]); return; }
+  const kaydirma = onceki.sayfa === aktifRota.sayfa && onceki.id === aktifRota.id ? window.scrollY : 0;
   kap.innerHTML = '';
-  window.scrollTo(0, 0);
   try { await (aktifRota.sayfa ? SAYFALAR[aktifRota.sayfa](kap) : anaSayfa(kap)); }
   catch (err) { console.error(err); kap.innerHTML = `<div class="bos">Sayfa yüklenirken hata oluştu: ${kacis(err.message)}</div>`; }
   ikonlariDoldur(kap);
+  window.scrollTo(0, kaydirma);
+  if (bekleyen) {
+    const b = bekleyen; bekleyen = null;
+    if (b.ara) { const i = $('.arama input', kap); if (i) { i.value = b.ara; i.dispatchEvent(new Event('input')); } }
+    if (b.tikla) { const el = $(b.tikla, kap); if (el) el.click(); }
+  }
+  rozetleriGuncelle();
+}
+const sayfayiYenile = () => yonlendir();
+
+/* Menüdeki sayaç rozetleri (yüklenmiş veriden) */
+function rozetleriGuncelle() {
+  const yaz = (sayfa, n, kirmizi) => { const a = $(`#menu a[data-s="${sayfa}"]`); if (!a) return; $('.sayac', a)?.remove(); if (n) a.insertAdjacentHTML('beforeend', `<span class="sayac ${kirmizi ? 'kirmizi' : ''}">${n}</span>`); };
+  const bugun = yerelTarih();
+  if (veri.isler) { const g = veri.isler.filter(r => r.durum !== 'Tamamlandı' && r.durum !== 'İptal' && r.termin && r.termin < bugun).length; yaz('isler', g, true); }
+  if (veri.teklifler) yaz('teklifler', veri.teklifler.filter(x => ['Taslak', 'Gönderildi'].includes(x.durum)).length);
+  if (typeof ajandaOgeleri === 'function' && veri.gorevler && veri.isler && veri.gorusmeler) {
+    const n = ajandaOgeleri().filter(o => !o.bitti && o.tarih <= bugun).length; yaz('ajanda', n, n > 0);
+  }
 }
 
 function menuCiz() {
   const b = aktifRota.bolum || sonBolum;
-  $$('#bolum-sec button').forEach(x => x.classList.toggle('aktif', x.dataset.bolum === b && !!aktifRota.bolum));
+  document.body.dataset.bolum = b;
+  $$('#bolum-sec button').forEach(x => x.classList.toggle('aktif', x.dataset.bolum === b));
   $('#menu-baslik').textContent = BOLUMLER[b].ad;
-  $('#menu').innerHTML = `<a href="#/" class="${aktifRota.bolum ? '' : 'aktif'}">${ico('home')}Ana Sayfa</a>` +
+  $('#menu').innerHTML = `<a href="#/" class="${!aktifRota.bolum && !aktifRota.sayfa ? 'aktif' : ''}">${ico('home')}Ana Sayfa</a>` +
+    Object.entries(GENEL_SAYFALAR).map(([k, [ad, ik]]) => `<a href="#/${k}" data-s="${k}" class="${aktifRota.sayfa === k ? 'aktif' : ''}">${ico(ik)}${ad}</a>`).join('') +
+    `<div class="ayrac"></div>` +
     BOLUMLER[b].sayfalar.map(([k, ad, ik]) =>
-      `<a href="#/${b}/${k}" class="${aktifRota.sayfa === k ? 'aktif' : ''}">${ico(ik)}${ad}</a>`).join('');
-  const s = aktifRota.sayfa && BOLUMLER[aktifRota.bolum].sayfalar.find(x => x[0] === aktifRota.sayfa);
+      `<a href="#/${b}/${k}" data-s="${k}" class="${aktifRota.sayfa === k ? 'aktif' : ''}">${ico(ik)}${ad}</a>`).join('');
+  const s = aktifRota.sayfa && (aktifRota.bolum ? BOLUMLER[aktifRota.bolum].sayfalar.find(x => x[0] === aktifRota.sayfa) : [aktifRota.sayfa, ...GENEL_SAYFALAR[aktifRota.sayfa]]);
   $('#yol').innerHTML = aktifRota.bolum
     ? `<span>${BOLUMLER[aktifRota.bolum].ad}</span>${ico('chevron')}<b>${s ? s[1] : ''}</b>`
-    : `<b>Ana Sayfa</b>`;
+    : `<b>${s ? s[1] : 'Ana Sayfa'}</b>`;
   document.title = (s ? s[1] + ' · ' : '') + 'Kişisel Kasa';
+  hizliMenuCiz();
 }
 $$('#bolum-sec button').forEach(b => b.addEventListener('click', () => git(b.dataset.bolum)));
 $('#marka').addEventListener('click', () => git(''));
@@ -686,8 +872,13 @@ $('#perde').addEventListener('click', () => document.body.classList.remove('menu
 function sayfaBasligi(baslik, aciklama, eylemHtml = '') {
   return `<div class="sayfa-bas"><div><h1>${baslik}</h1>${aciklama ? `<p>${aciklama}</p>` : ''}</div><div class="eylem">${eylemHtml}</div></div>`;
 }
-function stat(etiket, deger, alt = '', renk = '', ikon = '') {
-  return `<div class="stat kart"><div class="e">${ikon ? ico(ikon) : ''}${etiket}</div><div class="d ${renk}">${deger}</div>${alt ? `<div class="a">${alt}</div>` : ''}</div>`;
+function stat(etiket, deger, alt = '', renk = '', ikon = '', ikonRenk = '') {
+  return `<div class="stat kart"><div class="e">${ikon ? `<span class="ic ${ikonRenk || renk}">${ico(ikon)}</span>` : ''}${etiket}</div><div class="d ${renk}">${deger}</div>${alt ? `<div class="a">${alt}</div>` : ''}</div>`;
+}
+/* İsimden sabit renkli avatar */
+function avatarStil(ad) {
+  let h = 0; for (const c of String(ad || '')) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return `background:hsl(${h} 70% 55% / .16);color:hsl(${h} 75% ${document.documentElement.dataset.tema === 'acik' ? '38%' : '72%'})`;
 }
 
 /* ================================================================
@@ -704,7 +895,7 @@ function formAc({ baslik, alanlar, kayit = null, kaydetFn, silFn = null, kaydetM
   const dlId = n => 'dl-' + n;
   let html = '<div class="iki">';
   for (const a of alanlar) {
-    const deger = kayit ? kayit[a.k] : (typeof a.v === 'function' ? a.v() : a.v);
+    const deger = kayit && Object.prototype.hasOwnProperty.call(kayit, a.k) ? kayit[a.k] : (typeof a.v === 'function' ? a.v() : a.v);
     const d = deger ?? '';
     const id = 'f-' + a.k;
     const z = a.z ? ' required' : '';
@@ -771,25 +962,65 @@ $('#form-genel').addEventListener('submit', async e => {
 });
 
 /* ================================================================
-   GENEL LİSTE SAYFASI (müşteri, tedarikçi, satınalma, iş takibi)
+   GENEL LİSTE SAYFASI (müşteri, tedarikçi, satınalma, iş takibi, görüşme, cari)
    ================================================================ */
 const VARLIK = {};
+/* Herhangi bir sayfadan kayıt formu aç (hızlı ekle, müşteri kartı, liste) */
+async function varlikFormu(ad, r = null, { kopya = false, onEk = null, ek = null, sonra = sayfayiYenile } = {}) {
+  const V = VARLIK[ad];
+  await Promise.all([yukle(V.tablo), ...(V.ekVeri || []).map(t => yukle(t))]);
+  const yeni = !r || kopya;
+  formAc({
+    baslik: yeni ? (V.yeniBaslik || `Yeni ${V.tekil}`) : `${V.tekil} Düzenle`, alanlar: V.alanlar(), kayit: r || onEk,
+    kaydetFn: async o => {
+      if (ek) Object.assign(o, ek);
+      if (V.kaydetOncesi && V.kaydetOncesi(o, r) === false) return false;
+      const ok = await kaydet(V.tablo, o, yeni ? null : r.id);
+      if (ok) { toast(`${V.tekil} kaydedildi`); sonra(); }
+      return ok;
+    },
+    silFn: yeni ? null : async () => {
+      if (!onayla(`Bu ${V.tekil.toLocaleLowerCase('tr')} silinsin mi? Bu işlem geri alınamaz.`)) return false;
+      const ok = await sil(V.tablo, r.id); if (ok) { toast('Silindi'); sonra(); } return ok;
+    }
+  });
+}
+/* Excel'de açılan CSV (noktalı virgül + UTF-8 BOM) */
+function csvIndir(dosyaAdi, basliklar, satirlar) {
+  const h = v => { const t = v == null ? '' : typeof v === 'number' ? String(v).replace('.', ',') : String(v); return /[";\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const metin = '\ufeff' + [basliklar, ...satirlar].map(r => r.map(h).join(';')).join('\r\n');
+  dosyaIndir(new Blob([metin], { type: 'text/csv;charset=utf-8' }), `${dosyaAdi}_${yerelTarih()}.csv`);
+}
+function dosyaIndir(blob, ad) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = ad;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function varlikCsv(V, liste) {
+  const alanlar = V.alanlar();
+  const bas = alanlar.map(a => a.e), sat = liste.map(r => alanlar.map(a => a.t === 'ref' ? r[a.adK] : a.t === 'check' ? (r[a.k] ? 'Evet' : 'Hayır') : a.t === 'date' ? tarihTR(r[a.k]) : r[a.k]));
+  (V.csvEk || []).forEach(([e, f]) => { bas.push(e); liste.forEach((r, i) => sat[i].push(f(r))); });
+  csvIndir(V.baslik, bas, sat);
+}
 function listeSayfasi(ad) {
   return async kap => {
     const V = VARLIK[ad];
+    if (V.detay && aktifRota.id) return V.detay(kap, aktifRota.id);
     await Promise.all([yukle(V.tablo), ...(V.ekVeri || []).map(t => yukle(t))]);
     const durum = { ara: '', cip: V.cipler ? V.cipler[0][0] : null, filtre: '' };
     kap.innerHTML = sayfaBasligi(V.baslik, V.aciklama,
-      `${(V.eylemler || []).map(x => `<button class="btn ikincil" data-eylem="${x[0]}">${ico(x[2])}${x[1]}</button>`).join('')}
-       <button class="btn" data-yeni>${ico('plus')}Yeni ${V.tekil}</button>`) +
-      `<div class="ozet" id="v-ozet"></div>
+      `<button class="btn ikincil" data-csv title="Excel'e aktar">${ico('table')}Excel</button>
+       ${(V.eylemler || []).map(x => `<button class="btn ikincil" data-eylem="${x[0]}">${ico(x[2])}${x[1]}</button>`).join('')}
+       <button class="btn" data-yeni>${ico('plus')}${V.yeniBaslik || 'Yeni ' + V.tekil}</button>`) +
+      `<div class="ozet" id="v-ozet"></div>${V.ekBolum ? '<div id="v-ek"></div>' : ''}
        <div class="arac"><div class="arama">${ico('search')}<input id="v-ara" placeholder="${V.araIpucu || 'Ara...'}"></div>${V.filtreSec ? `<select id="v-filtre"></select>` : ''}</div>
        ${V.cipler ? '<div class="cipler" id="v-cipler"></div>' : ''}
        <div id="v-liste"></div>`;
+    let gorunen = [];
     const ciz = () => {
       const tum = veri[V.tablo] || [];
       const oz = $('#v-ozet', kap);
       if (V.ozet) oz.innerHTML = V.ozet(tum); else oz.classList.add('gizli');
+      if (V.ekBolum) $('#v-ek', kap).innerHTML = V.ekBolum(tum);
       if (V.filtreSec) {
         const sec = $('#v-filtre', kap), opts = V.filtreSec(tum);
         sec.innerHTML = opts.map(([v, l]) => `<option value="${kacis(v)}" ${v === durum.filtre ? 'selected' : ''}>${kacis(l)}</option>`).join('');
@@ -801,27 +1032,27 @@ function listeSayfasi(ad) {
       if (V.cipler) liste = liste.filter(V.cipler.find(c => c[0] === durum.cip)[2]);
       if (V.filtreSec && durum.filtre) liste = liste.filter(r => V.filtreUygula(r, durum.filtre));
       if (V.sirala) liste = V.sirala(liste);
+      gorunen = liste;
       $('#v-liste', kap).innerHTML = liste.length
-        ? `<div class="liste">${liste.map(r => `<div class="satir" data-id="${r.id}">${V.satir(r)}
-            <div class="islem">${(V.satirEylem || []).map(x => `<button class="btn hayalet ikon kucuk" data-is="${x[0]}" title="${x[1]}">${ico(x[2])}</button>`).join('')}
+        ? `<div class="liste">${liste.map(r => `<div class="satir" data-id="${r.id}" ${V.detay ? 'style="cursor:pointer"' : ''}>${V.satir(r)}
+            <div class="islem">${(V.satirEylem || []).filter(x => !x[3] || x[3](r)).map(x => `<button class="btn hayalet ikon kucuk" data-is="${x[0]}" title="${x[1]}">${ico(x[2])}</button>`).join('')}
             <button class="btn hayalet ikon kucuk" data-is="duzenle" title="Düzenle">${ico('edit')}</button>
             <button class="btn hayalet ikon kucuk" data-is="sil" title="Sil">${ico('trash')}</button></div></div>`).join('')}</div>`
-        : `<div class="bos">${tum.length ? 'Aramaya uyan kayıt yok.' : `Henüz ${V.tekil.toLocaleLowerCase('tr')} eklenmedi. <b>Yeni ${V.tekil}</b> ile başla.`}</div>`;
+        : `<div class="bos">${tum.length ? 'Aramaya uyan kayıt yok.' : (V.bosMetin || `Henüz ${V.tekil.toLocaleLowerCase('tr')} eklenmedi. <b>${V.yeniBaslik || 'Yeni ' + V.tekil}</b> ile başla.`)}</div>`;
     };
-    const ac = (r, kopya = false) => formAc({
-      baslik: r && !kopya ? `${V.tekil} Düzenle` : `Yeni ${V.tekil}`, alanlar: V.alanlar(), kayit: r,
-      kaydetFn: async o => { if (V.kaydetOncesi) V.kaydetOncesi(o, r); const ok = await kaydet(V.tablo, o, kopya ? null : r?.id); if (ok) { toast(`${V.tekil} kaydedildi`); ciz(); } return ok; },
-      silFn: r && !kopya ? async () => { if (!onayla(`Bu ${V.tekil.toLocaleLowerCase('tr')} silinsin mi? Bu işlem geri alınamaz.`)) return false; const ok = await sil(V.tablo, r.id); if (ok) { toast('Silindi'); ciz(); } return ok; } : null
-    });
+    const ac = (r, kopya = false, onEk = null) => varlikFormu(ad, r, { kopya, onEk, sonra: ciz });
     V.ac = ac;
     $('[data-yeni]', kap).addEventListener('click', () => ac(null));
+    $('[data-csv]', kap).addEventListener('click', () => gorunen.length ? varlikCsv(V, gorunen) : toast('Aktarılacak kayıt yok', true));
     $$('[data-eylem]', kap).forEach(b => b.addEventListener('click', () => V.eylem(b.dataset.eylem, ciz)));
     $('#v-ara', kap).addEventListener('input', e => { durum.ara = e.target.value; ciz(); });
     if (V.filtreSec) $('#v-filtre', kap).addEventListener('change', e => { durum.filtre = e.target.value; ciz(); });
     if (V.cipler) $('#v-cipler', kap).addEventListener('click', e => { const c = e.target.closest('[data-cip]'); if (c) { durum.cip = c.dataset.cip; ciz(); } });
     $('#v-liste', kap).addEventListener('click', async e => {
-      const b = e.target.closest('button[data-is]'); if (!b) return;
-      const r = (veri[V.tablo] || []).find(x => x.id === b.closest('.satir').dataset.id); if (!r) return;
+      const satir = e.target.closest('.satir'); if (!satir) return;
+      const r = (veri[V.tablo] || []).find(x => x.id === satir.dataset.id); if (!r) return;
+      const b = e.target.closest('button[data-is]');
+      if (!b) { if (V.detay && !e.target.closest('a,select,input,button')) git(`${aktifRota.bolum}/${aktifRota.sayfa}/${r.id}`); return; }
       if (b.dataset.is === 'duzenle') ac(r);
       else if (b.dataset.is === 'sil') {
         if (!onayla(`Bu ${V.tekil.toLocaleLowerCase('tr')} silinsin mi? Bu işlem geri alınamaz.`)) return;
@@ -829,10 +1060,11 @@ function listeSayfasi(ad) {
       } else V.satirEylemFn(b.dataset.is, r, ciz);
     });
     $('#v-liste', kap).addEventListener('change', async e => {
-      const s = e.target.closest('select[data-alan]'); if (!s) return;
+      const s = e.target.closest('select[data-alan],input[data-alan]'); if (!s) return;
       const id = s.closest('.satir').dataset.id;
-      const ek = V.hizliDegisim ? V.hizliDegisim(s.dataset.alan, s.value) : {};
-      if (await kaydet(V.tablo, { [s.dataset.alan]: s.value, ...ek }, id)) { toast('Güncellendi'); ciz(); }
+      const deger = s.type === 'checkbox' ? s.checked : s.value;
+      const ek = V.hizliDegisim ? V.hizliDegisim(s.dataset.alan, deger) : {};
+      if (await kaydet(V.tablo, { [s.dataset.alan]: deger, ...ek }, id)) { toast('Güncellendi'); ciz(); }
     });
     ciz();
   };
@@ -840,51 +1072,13 @@ function listeSayfasi(ad) {
 </script>
 <script>
 /* ================================================================
-   ANA SAYFA
-   ================================================================ */
-async function anaSayfa(kap) {
-  await Promise.all(['teklifler', 'isler', 'butce', 'musteriler'].map(t => yukle(t)));
-  const t = veri.teklifler || [], is = veri.isler || [];
-  const acikTeklif = t.filter(x => ['Taslak', 'Gönderildi'].includes(x.durum)).length;
-  const aktifIs = is.filter(x => !isKapali(x)).length;
-  const geciken = is.filter(isGecikmis).length;
-  const ay = buAy();
-  const onayAy = t.filter(x => x.durum === 'Onaylandı' && x.para_birimi === 'TRY' && String(x.tarih).startsWith(ay)).reduce((s, x) => s + Number(x.genel_toplam || 0), 0);
-  const b = butceAy(ay);
-  const saat = new Date().getHours();
-  const selam = saat < 6 ? 'İyi geceler' : saat < 12 ? 'Günaydın' : saat < 18 ? 'İyi günler' : 'İyi akşamlar';
-  const link = (bol, [k, ad, ik]) => `<a href="#/${bol}/${k}">${ico(ik)}${ad}</a>`;
-  kap.innerHTML = `
-    <div class="karsilama"><h1>${selam} 👋</h1><p>${new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p></div>
-    <div class="bolum-kartlar">
-      <div class="bolum-kart kart" data-git="firma">
-        <div class="bk-ust"><div class="bk-ikon">${ico('building')}</div><div><h2>Firmam</h2><div class="bk-alt">Müşteriler, teklifler, satınalma, iş takibi</div></div></div>
-        <div class="bk-statlar">
-          <div><span>Açık teklif</span><b>${acikTeklif}</b></div>
-          <div><span>Aktif iş${geciken ? ` · <em style="color:var(--err);font-style:normal">${geciken} gecikmiş</em>` : ''}</span><b>${aktifIs}</b></div>
-          <div><span>Bu ay onaylanan</span><b>${paraKisa(onayAy)}</b></div>
-        </div>
-        <div class="bk-linkler">${BOLUMLER.firma.sayfalar.map(s => link('firma', s)).join('')}</div>
-      </div>
-      <div class="bolum-kart kart kisisel" data-git="kisisel">
-        <div class="bk-ust"><div class="bk-ikon">${ico('user')}</div><div><h2>Kişisel</h2><div class="bk-alt">Bütçe, uygulamalar, şifreler, notlar</div></div></div>
-        <div class="bk-statlar">
-          <div><span>Bu ay gelir</span><b>${paraKisa(b.gelir)}</b></div>
-          <div><span>Bu ay gider</span><b>${paraKisa(b.gider)}</b></div>
-          <div><span>Kalan</span><b style="color:${b.gelir - b.gider < 0 ? 'var(--err)' : 'var(--ok)'}">${paraKisa(b.gelir - b.gider)}</b></div>
-        </div>
-        <div class="bk-linkler">${BOLUMLER.kisisel.sayfalar.map(s => link('kisisel', s)).join('')}</div>
-      </div>
-    </div>`;
-  $$('.bolum-kart', kap).forEach(k => k.addEventListener('click', e => { if (!e.target.closest('a')) git(k.dataset.git); }));
-}
-
-/* ================================================================
    MÜŞTERİLER
    ================================================================ */
 VARLIK.musteriler = {
   tablo: 'musteriler', tekil: 'Müşteri', baslik: 'Müşteriler', aciklama: 'Firmalar ve iletişim bilgileri',
-  araIpucu: 'Firma, yetkili, telefon ara...', ekVeri: ['teklifler', 'isler'],
+  araIpucu: 'Firma, yetkili, telefon ara...', ekVeri: ['teklifler', 'isler', 'cari_hareketler', 'gorusmeler'],
+  detay: (kap, id) => musteriKarti(kap, id),
+  csvEk: [['Cari bakiye (₺)', r => cariBakiye(r.id).bakiye]],
   alanlar: () => [
     { k: 'firma', e: 'Firma adı', z: 1, g: 1 }, { k: 'yetkili', e: 'Yetkili kişi' }, { k: 'telefon', e: 'Telefon', t: 'tel' },
     { k: 'eposta', e: 'E-posta', t: 'email' }, { k: 'vergi', e: 'Vergi dairesi / No' },
@@ -894,21 +1088,28 @@ VARLIK.musteriler = {
     const t = veri.teklifler || [];
     const teklifli = new Set(t.map(x => x.musteri_id)).size;
     const onayli = new Set(t.filter(x => x.durum === 'Onaylandı').map(x => x.musteri_id)).size;
-    return stat('Toplam müşteri', tum.length, '', '', 'users') + stat('Teklif verilen', teklifli, '', '', 'file') + stat('Onaylı teklifi olan', onayli, '', 'yesil', 'check');
+    const alacak = tum.reduce((s, m) => s + Math.max(0, cariBakiye(m.id).bakiye), 0);
+    return stat('Toplam müşteri', tum.length, '', '', 'users') + stat('Teklif verilen', teklifli, '', '', 'file', 'mor') +
+      stat('Onaylı teklifi olan', onayli, '', 'yesil', 'check') + stat('Toplam alacak', para(alacak), 'müşterilerden', alacak ? 'sari' : '', 'receipt', 'sari');
   },
   satir: r => {
     const tk = (veri.teklifler || []).filter(x => x.musteri_id === r.id);
     const on = tk.filter(x => x.durum === 'Onaylandı').length;
-    return `<div class="avatar">${kacis(basHarf(r.firma))}</div>
+    const bak = cariBakiye(r.id).bakiye;
+    return `<div class="avatar" style="${avatarStil(r.firma)}">${kacis(basHarf(r.firma))}</div>
       <div class="orta"><div class="bas"><span class="m">${kacis(r.firma)}</span></div>
         <div class="alt">${r.yetkili ? `<span>${ico('user')}${kacis(r.yetkili)}</span>` : ''}
           ${r.telefon ? `<a href="tel:${kacis(r.telefon.replace(/\s/g, ''))}">${ico('phone')}${kacis(r.telefon)}</a>` : ''}
           ${r.eposta ? `<a href="mailto:${kacis(r.eposta)}">${ico('mail')}${kacis(r.eposta)}</a>` : ''}
           ${r.notlar ? `<span>${ico('note')}${kacis(r.notlar.slice(0, 60))}</span>` : ''}</div></div>
-      <div class="sag">${tk.length ? `<span class="rozet">${tk.length} teklif</span>` : ''}${on ? `<span class="rozet yesil">${on} onaylı</span>` : ''}</div>`;
+      <div class="sag">${tk.length ? `<span class="rozet">${tk.length} teklif</span>` : ''}${on ? `<span class="rozet yesil">${on} onaylı</span>` : ''}
+        ${bak > 0.004 ? `<span class="rozet sari" title="Cari bakiye">${para(bak)} alacak</span>` : ''}</div>`;
   },
-  satirEylem: [['teklif', 'Teklif hazırla', 'file']],
-  satirEylemFn: (is, r) => { if (is === 'teklif') teklifDiyaloguAc(null, { musteriId: r.id }); }
+  satirEylem: [['gorusme', 'Görüşme ekle', 'chat'], ['teklif', 'Teklif hazırla', 'file']],
+  satirEylemFn: (is, r, ciz) => {
+    if (is === 'teklif') teklifDiyaloguAc(null, { musteriId: r.id });
+    if (is === 'gorusme') varlikFormu('gorusmeler', null, { onEk: { musteri_id: r.id }, sonra: ciz });
+  }
 };
 SAYFALAR.musteriler = listeSayfasi('musteriler');
 
@@ -930,11 +1131,11 @@ VARLIK.tedarikciler = {
   ozet: tum => {
     const yil = String(new Date().getFullYear());
     const s = (veri.satinalmalar || []).filter(x => String(x.tarih).startsWith(yil)).reduce((a, x) => a + Number(x.toplam || 0), 0);
-    return stat('Toplam tedarikçi', tum.length, '', '', 'truck') + stat('Bu yıl satınalma', para(s), '', '', 'cart');
+    return stat('Toplam tedarikçi', tum.length, '', '', 'truck') + stat('Bu yıl satınalma', para(s), '', '', 'cart', 'mor');
   },
   satir: r => {
     const top = (veri.satinalmalar || []).filter(x => x.tedarikci_id === r.id).reduce((a, x) => a + Number(x.toplam || 0), 0);
-    return `<div class="avatar">${kacis(basHarf(r.firma))}</div>
+    return `<div class="avatar" style="${avatarStil(r.firma)}">${kacis(basHarf(r.firma))}</div>
       <div class="orta"><div class="bas"><span class="m">${kacis(r.firma)}</span>${r.kategori ? `<span class="rozet mavi">${kacis(r.kategori)}</span>` : ''}</div>
         <div class="alt">${r.yetkili ? `<span>${ico('user')}${kacis(r.yetkili)}</span>` : ''}
           ${r.telefon ? `<a href="tel:${kacis(r.telefon.replace(/\s/g, ''))}">${ico('phone')}${kacis(r.telefon)}</a>` : ''}
@@ -970,10 +1171,11 @@ VARLIK.satinalma = {
     const ay = buAy(), yil = ay.slice(0, 4);
     const t = f => tum.filter(f).reduce((a, x) => a + Number(x.toplam || 0), 0);
     return stat('Bu ay', para(t(x => String(x.tarih).startsWith(ay))), ayAdi(ay), '', 'calendar') +
-      stat('Bu yıl', para(t(x => String(x.tarih).startsWith(yil))), yil, '', 'cart') +
-      stat('Toplam kayıt', tum.length, '', '', 'file');
+      stat('Bu yıl', para(t(x => String(x.tarih).startsWith(yil))), yil, '', 'cart', 'mor') +
+      stat('Toplam kayıt', tum.length, '', '', 'file', 'acik-mavi');
   },
-  satir: r => `<div class="avatar">${ico('cart')}</div>
+  csvEk: [['Toplam (KDV dahil)', r => Number(r.toplam || 0)]],
+  satir: r => `<div class="avatar" style="${avatarStil(r.kategori || r.malzeme)}">${ico('cart')}</div>
     <div class="orta"><div class="bas"><span class="m">${kacis(r.malzeme)}</span>${r.kategori ? `<span class="rozet">${kacis(r.kategori)}</span>` : ''}</div>
       <div class="alt"><span>${ico('calendar')}${tarihTR(r.tarih)}</span>${r.tedarikci_ad ? `<span>${ico('truck')}${kacis(r.tedarikci_ad)}</span>` : ''}
         <span>${sayi(r.miktar)} ${kacis(r.birim || '')} × ${para(r.birim_fiyat)}</span>${r.fatura_no ? `<span>${ico('file')}${kacis(r.fatura_no)}</span>` : ''}</div></div>
@@ -1009,9 +1211,9 @@ VARLIK.isler = {
   sirala: l => [...l].sort((a, b) => (isKapali(a) - isKapali(b)) || String(a.termin || '9999').localeCompare(String(b.termin || '9999'))),
   ozet: tum => {
     const ay = buAy(), hafta = yerelTarih(7), bugun = yerelTarih();
-    return stat('Aktif iş', tum.filter(r => !isKapali(r)).length, '', '', 'check') +
-      stat('Geciken', tum.filter(isGecikmis).length, 'termini geçmiş', tum.some(isGecikmis) ? 'kirmizi' : '', 'alert') +
-      stat('Bu hafta termin', tum.filter(r => !isKapali(r) && r.termin && r.termin >= bugun && r.termin <= hafta).length, '7 gün içinde', '', 'clock') +
+    return stat('Aktif iş', tum.filter(r => !isKapali(r)).length, para(tum.filter(r => !isKapali(r)).reduce((s, r) => s + Number(r.tutar || 0), 0)), '', 'check') +
+      stat('Geciken', tum.filter(isGecikmis).length, 'termini geçmiş', tum.some(isGecikmis) ? 'kirmizi' : '', 'alert', 'kirmizi') +
+      stat('Bu hafta termin', tum.filter(r => !isKapali(r) && r.termin && r.termin >= bugun && r.termin <= hafta).length, '7 gün içinde', '', 'clock', 'sari') +
       stat('Bu ay tamamlanan', tum.filter(r => r.durum === 'Tamamlandı' && String(r.guncelleme).startsWith(ay)).length, '', 'yesil', 'check');
   },
   satir: r => {
@@ -1023,6 +1225,10 @@ VARLIK.isler = {
           ${r.termin ? `<span style="${gec ? 'color:var(--err);font-weight:600' : ''}">${ico('calendar')}${tarihTR(r.termin)}${gec ? ' · gecikti' : ''}</span>` : ''}
           ${r.sorumlu ? `<span>${ico('user')}${kacis(r.sorumlu)}</span>` : ''}${r.tutar ? `<span>${para(r.tutar)}</span>` : ''}</div></div>
       <div class="sag"><select class="mini" data-alan="durum">${IS_DURUM.map(d => `<option ${d === r.durum ? 'selected' : ''}>${d}</option>`).join('')}</select></div>`;
+  },
+  satirEylem: [['fatura', 'Faturasını cariye işle', 'receipt', r => !!r.musteri_id]],
+  satirEylemFn: (is, r, ciz) => {
+    if (is === 'fatura') varlikFormu('cari', null, { onEk: { tur: 'fatura', musteri_id: r.musteri_id, tutar: r.tutar || null, aciklama: r.baslik }, sonra: ciz });
   }
 };
 SAYFALAR.isler = listeSayfasi('isler');
@@ -1056,10 +1262,11 @@ function firmaBilgileriAc() {
 }
 
 SAYFALAR.teklifler = async kap => {
-  await Promise.all([yukle('teklifler'), yukle('musteriler'), firmaYukle()]);
+  await Promise.all([yukle('teklifler'), yukle('musteriler'), yukle('isler'), firmaYukle()]);
   const d = { ara: '', cip: 'tum' };
+  let gorunen = [];
   kap.innerHTML = sayfaBasligi('Teklifler', 'Firmalara verdiğin fiyat teklifleri',
-    `<button class="btn ikincil" id="btn-firma">${ico('sliders')}Firma Bilgilerim</button><button class="btn" id="btn-teklif-ekle">${ico('plus')}Yeni Teklif</button>`) +
+    `<button class="btn ikincil" id="btn-t-csv">${ico('table')}Excel</button><button class="btn ikincil" id="btn-firma">${ico('sliders')}Firma Bilgilerim</button><button class="btn" id="btn-teklif-ekle">${ico('plus')}Yeni Teklif</button>`) +
     `<div class="ozet" id="t-ozet"></div>
      <div class="arac"><div class="arama">${ico('search')}<input id="t-ara" placeholder="Teklif no, firma, konu ara..."></div></div>
      <div class="cipler" id="t-cipler"></div><div id="t-liste"></div>`;
@@ -1070,23 +1277,25 @@ SAYFALAR.teklifler = async kap => {
     const onay = t.filter(x => x.durum === 'Onaylandı').length;
     $('#t-ozet', kap).innerHTML =
       stat('Toplam teklif', t.length, para(tl(() => true)), '', 'file') +
-      stat('Bekleyen', t.filter(x => ['Taslak', 'Gönderildi'].includes(x.durum)).length, para(tl(x => ['Taslak', 'Gönderildi'].includes(x.durum))), '', 'clock') +
+      stat('Bekleyen', t.filter(x => ['Taslak', 'Gönderildi'].includes(x.durum)).length, para(tl(x => ['Taslak', 'Gönderildi'].includes(x.durum))), '', 'clock', 'sari') +
       stat('Onaylanan', onay, para(tl(x => x.durum === 'Onaylandı')), 'yesil', 'check') +
-      stat('Kazanma oranı', karar ? '%' + Math.round(onay / karar * 100) : '—', 'onay / (onay + red)', '', 'chart');
+      stat('Kazanma oranı', karar ? '%' + Math.round(onay / karar * 100) : '—', 'onay / (onay + red)', '', 'trend', 'mor');
     $('#t-cipler', kap).innerHTML = [['tum', 'Tümü'], ...T_DURUM.map(x => [x, x])].map(([k, l]) =>
       `<button class="cip ${d.cip === k ? 'aktif' : ''}" data-cip="${k}">${l} <span class="n">${k === 'tum' ? t.length : t.filter(x => x.durum === k).length}</span></button>`).join('');
     const a = trKucuk(d.ara), bugun = yerelTarih();
-    const liste = t.filter(x => (d.cip === 'tum' || x.durum === d.cip) && trKucuk([x.no, musteriAdi(x), x.konu, x.notlar].join(' ')).includes(a));
+    const liste = gorunen = t.filter(x => (d.cip === 'tum' || x.durum === d.cip) && trKucuk([x.no, musteriAdi(x), x.konu, x.notlar].join(' ')).includes(a));
     $('#t-liste', kap).innerHTML = liste.length ? `<div class="liste">${liste.map(x => {
       const doldu = x.gecerlilik && x.gecerlilik < bugun && ['Taslak', 'Gönderildi'].includes(x.durum);
+      const isVar = (veri.isler || []).some(i => i.teklif_id === x.id);
       return `<div class="satir" data-id="${x.id}">
-        <div class="avatar">${ico('file')}</div>
-        <div class="orta"><div class="bas"><span class="m">${kacis(musteriAdi(x))}</span><span class="rozet">${kacis(x.no)}</span></div>
+        <div class="avatar" style="${avatarStil(musteriAdi(x))}">${kacis(basHarf(musteriAdi(x)))}</div>
+        <div class="orta"><div class="bas"><span class="m">${kacis(musteriAdi(x))}</span><span class="rozet">${kacis(x.no)}</span>${isVar ? `<span class="rozet acik-mavi">${ico('check')}İşe çevrildi</span>` : ''}</div>
           <div class="alt">${x.konu ? `<span>${kacis(x.konu)}</span>` : ''}<span>${ico('calendar')}${tarihTR(x.tarih)}</span>
           ${doldu ? `<span style="color:var(--warn);font-weight:600">${ico('clock')}Süresi doldu</span>` : x.gecerlilik ? `<span>Geçerlilik ${tarihTR(x.gecerlilik)}</span>` : ''}</div></div>
         <div class="sag"><div class="tutar">${para(x.genel_toplam, x.para_birimi)}</div>
           <select class="mini" data-alan="durum">${T_DURUM.map(s => `<option ${s === x.durum ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
         <div class="islem">
+          ${x.durum === 'Onaylandı' && !isVar ? `<button class="btn hayalet ikon kucuk" data-is="ise" title="İş takibine aktar">${ico('briefcase')}</button>` : ''}
           <button class="btn hayalet ikon kucuk" data-is="yazdir" title="Yazdır / PDF">${ico('print')}</button>
           <button class="btn hayalet ikon kucuk" data-is="kopyala" title="Kopyasından yeni teklif">${ico('copy')}</button>
           <button class="btn hayalet ikon kucuk" data-is="duzenle" title="Düzenle">${ico('edit')}</button>
@@ -1095,6 +1304,11 @@ SAYFALAR.teklifler = async kap => {
   };
   teklifCiz = ciz;
   $('#btn-firma', kap).addEventListener('click', firmaBilgileriAc);
+  $('#btn-t-csv', kap).addEventListener('click', () => {
+    if (!gorunen.length) return toast('Aktarılacak teklif yok', true);
+    csvIndir('Teklifler', ['Teklif no', 'Müşteri', 'Konu', 'Tarih', 'Geçerlilik', 'Durum', 'Para birimi', 'Ara toplam', 'KDV', 'Genel toplam'],
+      gorunen.map(x => [x.no, musteriAdi(x), x.konu, tarihTR(x.tarih), tarihTR(x.gecerlilik), x.durum, x.para_birimi, Number(x.ara_toplam), Number(x.kdv_toplam), Number(x.genel_toplam)]));
+  });
   $('#btn-teklif-ekle', kap).addEventListener('click', () => teklifDiyaloguAc(null));
   $('#t-ara', kap).addEventListener('input', e => { d.ara = e.target.value; ciz(); });
   $('#t-cipler', kap).addEventListener('click', e => { const c = e.target.closest('[data-cip]'); if (c) { d.cip = c.dataset.cip; ciz(); } });
@@ -1105,14 +1319,27 @@ SAYFALAR.teklifler = async kap => {
     if (is === 'duzenle') teklifDiyaloguAc(t);
     else if (is === 'kopyala') teklifDiyaloguAc(t, { kopya: true });
     else if (is === 'yazdir') teklifYazdir(t);
+    else if (is === 'ise') teklifIseCevir(t, ciz);
     else if (is === 'sil') { if (onayla(`${t.no} numaralı teklif silinsin mi? Bu geri alınamaz.`) && await sil('teklifler', t.id)) { toast('Teklif silindi'); ciz(); } }
   });
   $('#t-liste', kap).addEventListener('change', async e => {
     const s = e.target.closest('select[data-alan]'); if (!s) return;
-    if (await kaydet('teklifler', { durum: s.value, guncelleme: new Date().toISOString() }, s.closest('.satir').dataset.id)) { toast('Durum: ' + s.value); ciz(); }
+    const id = s.closest('.satir').dataset.id;
+    if (await kaydet('teklifler', { durum: s.value, guncelleme: new Date().toISOString() }, id)) {
+      toast('Durum: ' + s.value); ciz();
+      const t = veri.teklifler.find(x => x.id === id);
+      if (t && t.durum === 'Onaylandı' && !(veri.isler || []).some(i => i.teklif_id === id) && onayla('Teklif onaylandı 🎉\nBu işi İş Takibi\'ne eklemek ister misin?')) teklifIseCevir(t, ciz);
+    }
   });
   ciz();
 };
+function teklifIseCevir(t, sonra = sayfayiYenile) {
+  varlikFormu('isler', null, {
+    onEk: { baslik: t.konu || `${t.no} – ${musteriAdi(t)}`, musteri_id: t.musteri_id, durum: 'Planlandı', tutar: t.para_birimi === 'TRY' ? Number(t.ara_toplam) : null,
+      aciklama: `${t.no} numaralı tekliften oluşturuldu.` },
+    ek: { teklif_id: t.id }, sonra
+  });
+}
 let teklifCiz = () => {};
 
 function yeniTeklifNo() {
@@ -1201,7 +1428,7 @@ $('#form-teklif').addEventListener('submit', async e => {
   btn.disabled = false;
   if (!ok) return;
   $('#dlg-teklif').close(); toast('Teklif kaydedildi');
-  if (aktifRota.sayfa === 'teklifler') teklifCiz(); else if (aktifRota.sayfa === 'musteriler') yonlendir();
+  if (aktifRota.sayfa === 'teklifler') teklifCiz(); else yonlendir();
 });
 
 function teklifYazdir(t) {
@@ -1243,7 +1470,7 @@ function teklifYazdir(t) {
    RAPORLAR
    ================================================================ */
 SAYFALAR.raporlar = async kap => {
-  await Promise.all(['teklifler', 'satinalmalar', 'isler', 'musteriler'].map(t => yukle(t)));
+  await Promise.all(['teklifler', 'satinalmalar', 'isler', 'musteriler', 'cari_hareketler'].map(t => yukle(t)));
   let donem = (() => { try { return localStorage.getItem('kasaRapor') || 'yil'; } catch { return 'yil'; } })();
   kap.innerHTML = sayfaBasligi('Raporlar', 'Tekliflerin, satınalmaların ve işlerin özeti',
     `<select id="r-donem" style="width:auto;height:36px">${[['ay', 'Bu ay'], ['3ay', 'Son 3 ay'], ['yil', 'Bu yıl'], ['12ay', 'Son 12 ay'], ['tum', 'Tüm zamanlar']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>`) +
@@ -1257,6 +1484,7 @@ SAYFALAR.raporlar = async kap => {
     const TL = T.filter(x => x.para_birimi === 'TRY');
     const S = (veri.satinalmalar || []).filter(x => icinde(x.tarih));
     const I = veri.isler || [];
+    const F = (veri.cari_hareketler || []).filter(x => x.tur === 'fatura' && icinde(x.tarih)), H = (veri.cari_hareketler || []).filter(x => x.tur === 'tahsilat' && icinde(x.tarih));
     const top = (arr, k) => arr.reduce((s, x) => s + Number(x[k] || 0), 0);
     const onay = T.filter(x => x.durum === 'Onaylandı'), red = T.filter(x => x.durum === 'Reddedildi');
     const oran = onay.length + red.length ? Math.round(onay.length / (onay.length + red.length) * 100) : null;
@@ -1266,8 +1494,10 @@ SAYFALAR.raporlar = async kap => {
     const tumT = (veri.teklifler || []).filter(x => x.para_birimi === 'TRY');
     const tSeri = aylar.map(a => [top(tumT.filter(x => String(x.tarih).startsWith(a)), 'genel_toplam'), top(tumT.filter(x => x.durum === 'Onaylandı' && String(x.tarih).startsWith(a)), 'genel_toplam')]);
     const sSeri = aylar.map(a => top((veri.satinalmalar || []).filter(x => String(x.tarih).startsWith(a)), 'toplam'));
-    const maxT = Math.max(1, ...tSeri.flat()), maxS = Math.max(1, ...sSeri);
-    const grafik = (seri, max, iki) => `<div class="cubuk-grafik">${seri.map((v, i) => `<div class="sutun" title="${ayAdi(aylar[i])}: ${iki ? para(v[0]) + ' / onaylanan ' + para(v[1]) : para(v)}">
+    const CH = veri.cari_hareketler || [];
+    const fSeri = aylar.map(a => [top(CH.filter(x => x.tur === 'fatura' && String(x.tarih).startsWith(a)), 'tutar'), top(CH.filter(x => x.tur === 'tahsilat' && String(x.tarih).startsWith(a)), 'tutar')]);
+    const maxT = Math.max(1, ...tSeri.flat()), maxS = Math.max(1, ...sSeri), maxF = Math.max(1, ...fSeri.flat());
+    const grafik = (seri, max, iki) => `<div class="cubuk-grafik">${seri.map((v, i) => `<div class="sutun" title="${ayAdi(aylar[i])}: ${iki ? para(v[0]) + ' / ' + para(v[1]) : para(v)}">
       <div class="cubuklar">${iki ? `<div class="c" style="height:${v[0] / max * 100}%"></div><div class="c b" style="height:${v[1] / max * 100}%"></div>` : `<div class="c" style="height:${v / max * 100}%;width:60%"></div>`}</div>
       <span class="ay">${AYLAR[Number(aylar[i].slice(5)) - 1].slice(0, 3)}</span></div>`).join('')}</div>`;
     const yatay = (veriler, bicim = para) => {
@@ -1285,14 +1515,18 @@ SAYFALAR.raporlar = async kap => {
       <div class="ozet">
         ${stat('Verilen teklif', T.length, para(top(TL, 'genel_toplam')), '', 'file')}
         ${stat('Onaylanan', onay.length, para(top(onay.filter(x => x.para_birimi === 'TRY'), 'genel_toplam')), 'yesil', 'check')}
-        ${stat('Kazanma oranı', oran === null ? '—' : '%' + oran, `${onay.length} onay · ${red.length} red`, '', 'chart')}
-        ${stat('Satınalma', para(top(S, 'toplam')), S.length + ' kayıt', '', 'cart')}
-        ${stat('Aktif iş', I.filter(x => !isKapali(x)).length, I.filter(isGecikmis).length + ' gecikmiş', I.some(isGecikmis) ? 'kirmizi' : '', 'clock')}
+        ${stat('Kazanma oranı', oran === null ? '—' : '%' + oran, `${onay.length} onay · ${red.length} red`, '', 'trend', 'mor')}
+        ${stat('Faturalanan', para(top(F, 'tutar')), 'tahsil edilen ' + para(top(H, 'tutar')), '', 'receipt', 'sari')}
+        ${stat('Satınalma', para(top(S, 'toplam')), S.length + ' kayıt', '', 'cart', 'acik-mavi')}
+        ${stat('Aktif iş', I.filter(x => !isKapali(x)).length, I.filter(isGecikmis).length + ' gecikmiş', I.some(isGecikmis) ? 'kirmizi' : '', 'clock', 'kirmizi')}
       </div>
       <div class="rapor-grid">
         <div class="rapor-kart kart"><h3>${ico('file')}Aylık teklif tutarı (son 12 ay)</h3>${grafik(tSeri, maxT, true)}
           <div class="lejant"><span><i style="background:var(--accent)"></i>Verilen</span><span><i style="background:var(--ok)"></i>Onaylanan</span></div></div>
         <div class="rapor-kart kart"><h3>${ico('cart')}Aylık satınalma (son 12 ay)</h3>${grafik(sSeri, maxS, false)}</div>
+        <div class="rapor-kart kart"><h3>${ico('receipt')}Faturalama ve tahsilat (son 12 ay)</h3>${grafik(fSeri, maxF, true)}
+          <div class="lejant"><span><i style="background:var(--accent)"></i>Faturalanan</span><span><i style="background:var(--ok)"></i>Tahsil edilen</span></div></div>
+        <div class="rapor-kart kart"><h3>${ico('alert')}En yüksek alacaklar</h3>${yatay((veri.musteriler || []).map(m => [m.firma, cariBakiye(m.id).bakiye, 'var(--warn)']).filter(x => x[1] > 0.004).sort((a, b) => b[1] - a[1]).slice(0, 6))}</div>
         <div class="rapor-kart kart"><h3>${ico('users')}En çok iş verilen müşteriler</h3>${yatay(musTop)}</div>
         <div class="rapor-kart kart"><h3>${ico('check')}İş durumları</h3>${yatay(isDur, v => v + ' iş')}</div>
         <div class="rapor-kart kart"><h3>${ico('box')}Satınalma kategorileri</h3>${yatay(katTop)}</div>
@@ -1331,7 +1565,7 @@ SAYFALAR.butce = async kap => {
     $('#b-ozet', kap).innerHTML =
       stat('Gelir', para(gelir), kalemler.filter(r => r.tur === 'gelir').length + ' kalem', 'yesil', 'up') +
       stat('Gider', para(gider), kalemler.filter(r => r.tur === 'gider').length + ' kalem', 'kirmizi', 'down') +
-      `<div class="stat kart"><div class="e">${ico('wallet')}Kalan</div><div class="d ${kalan < 0 ? 'kirmizi' : ''}">${para(kalan)}</div>
+      `<div class="stat kart"><div class="e"><span class="ic ${kalan < 0 ? 'kirmizi' : 'yesil'}">${ico('wallet')}</span>Kalan</div><div class="d ${kalan < 0 ? 'kirmizi' : ''}">${para(kalan)}</div>
         <div class="ilerleme"><i class="${gider > gelir ? 'asim' : ''}" style="width:${oran}%"></i></div>
         <div class="a">${gelir ? `Gelirin %${Math.round(gider / gelir * 100)}'i harcandı` : 'Bu ay gelir girilmedi'}</div></div>`;
     const sirali = [...kalemler].sort((a, b) => (a.sabit === b.sabit ? 0 : a.sabit ? 1 : -1) || String(b.tarih).localeCompare(String(a.tarih)));
@@ -1887,7 +2121,571 @@ $('#foto-sil').addEventListener('click', async () => {
   } catch (err) { toast(err.message, true); }
 });
 
-baslat();
 </script>
+
+<script>
+/* ================================================================
+   CARİ HESAP HESAPLARI
+   Faturalar alacak doğurur, tahsilatlar en eski vadeli faturadan düşer.
+   ================================================================ */
+const vadeOf = f => f.vade || f.tarih;
+function cariBakiye(mid) {
+  const H = (veri.cari_hareketler || []).filter(x => x.musteri_id === mid);
+  const F = H.filter(x => x.tur === 'fatura').sort((a, b) => String(vadeOf(a)).localeCompare(String(vadeOf(b))) || String(a.tarih).localeCompare(String(b.tarih)));
+  const fatura = F.reduce((s, x) => s + Number(x.tutar || 0), 0);
+  const tahsilat = H.filter(x => x.tur === 'tahsilat').reduce((s, x) => s + Number(x.tutar || 0), 0);
+  let havuz = tahsilat; const kalan = {}, acik = [];
+  for (const f of F) {
+    const od = Math.min(havuz, Number(f.tutar)); havuz -= od;
+    kalan[f.id] = Math.round((Number(f.tutar) - od) * 100) / 100;
+    if (kalan[f.id] > 0.004) acik.push({ ...f, kalan: kalan[f.id] });
+  }
+  const bugun = yerelTarih();
+  const geciken = acik.filter(f => vadeOf(f) < bugun).reduce((s, f) => s + f.kalan, 0);
+  return { fatura, tahsilat, bakiye: Math.round((fatura - tahsilat) * 100) / 100, kalan, acik, geciken };
+}
+function tumAcikFaturalar() {
+  const ids = [...new Set((veri.cari_hareketler || []).map(x => x.musteri_id).filter(Boolean))];
+  return ids.flatMap(id => cariBakiye(id).acik);
+}
+
+/* ================================================================
+   GÖRÜŞMELER
+   ================================================================ */
+const GORUSME_TUR = ['Telefon', 'Toplantı', 'Ziyaret', 'E-posta', 'WhatsApp', 'Diğer'];
+const gorusmeIkon = t => ({ 'Telefon': 'phone', 'Toplantı': 'users', 'Ziyaret': 'building', 'E-posta': 'mail', 'WhatsApp': 'chat' }[t] || 'note');
+const takipBekliyor = r => r.takip_tarihi && !r.takip_tamam;
+VARLIK.gorusmeler = {
+  tablo: 'gorusmeler', tekil: 'Görüşme', yeniBaslik: 'Görüşme Ekle', baslik: 'Görüşmeler',
+  aciklama: 'Müşterilerle yaptığın telefon, toplantı ve ziyaretler', araIpucu: 'Konu, müşteri, not ara...', ekVeri: ['musteriler'],
+  alanlar: () => [
+    { k: 'musteri_id', e: 'Müşteri', t: 'ref', ref: 'musteriler', adK: 'musteri_ad', g: 1 },
+    { k: 'tur', e: 'Görüşme türü', t: 'select', s: GORUSME_TUR, v: 'Telefon' }, { k: 'tarih', e: 'Tarih', t: 'date', z: 1, v: yerelTarih },
+    { k: 'konu', e: 'Konu', z: 1, g: 1, y: 'ör. Sprinkler projesi fiyat görüşmesi' },
+    { k: 'notlar', e: 'Görüşme notları', t: 'textarea', satir: 4, y: 'Ne konuşuldu, ne istendi, kararlar...' },
+    { k: 'takip_tarihi', e: 'Takip tarihi (ajandaya düşer)', t: 'date' }],
+  kaydetOncesi: (o, r) => { if (r && o.takip_tarihi !== r.takip_tarihi) o.takip_tamam = false; },
+  ara: r => [r.konu, r.musteri_ad, r.notlar, r.tur],
+  cipler: [['tum', 'Tümü', () => true], ['takip', 'Takip bekleyen', takipBekliyor], ['geciken', 'Takibi geçen', r => takipBekliyor(r) && r.takip_tarihi < yerelTarih()]],
+  ozet: tum => {
+    const ay = buAy(), bugun = yerelTarih();
+    return stat('Bu ay görüşme', tum.filter(r => String(r.tarih).startsWith(ay)).length, ayAdi(ay), '', 'chat') +
+      stat('Takip bekleyen', tum.filter(takipBekliyor).length, '', '', 'bell', 'sari') +
+      stat('Takibi geçen', tum.filter(r => takipBekliyor(r) && r.takip_tarihi < bugun).length, 'hatırlatma tarihi geçti', tum.some(r => takipBekliyor(r) && r.takip_tarihi < bugun) ? 'kirmizi' : '', 'alert', 'kirmizi');
+  },
+  satir: r => {
+    const gec = takipBekliyor(r) && r.takip_tarihi < yerelTarih();
+    return `<div class="avatar" style="${avatarStil(r.musteri_ad || r.konu)}">${ico(gorusmeIkon(r.tur))}</div>
+      <div class="orta"><div class="bas"><span class="m">${kacis(r.konu)}</span><span class="rozet">${kacis(r.tur)}</span></div>
+        <div class="alt"><span>${ico('calendar')}${tarihTR(r.tarih)}</span>${r.musteri_ad ? `<a href="#/firma/musteriler/${r.musteri_id}">${ico('building')}${kacis(r.musteri_ad)}</a>` : ''}
+          ${r.notlar ? `<span>${kacis(r.notlar.slice(0, 80))}${r.notlar.length > 80 ? '…' : ''}</span>` : ''}</div></div>
+      <div class="sag">${r.takip_tarihi ? `<span class="rozet ${r.takip_tamam ? 'yesil' : gec ? 'kirmizi' : 'sari'}">${ico(r.takip_tamam ? 'check' : 'bell')}Takip ${tarihTR(r.takip_tarihi)}</span>` : ''}</div>`;
+  },
+  satirEylem: [['tamam', 'Takip yapıldı', 'check', takipBekliyor]],
+  satirEylemFn: async (is, r, ciz) => { if (is === 'tamam' && await kaydet('gorusmeler', { takip_tamam: true }, r.id)) { toast('Takip tamamlandı'); ciz(); } }
+};
+SAYFALAR.gorusmeler = listeSayfasi('gorusmeler');
+
+/* ================================================================
+   CARİ & TAHSİLAT
+   ================================================================ */
+const ODEME_SEKLI = ['Havale / EFT', 'Nakit', 'Kredi kartı', 'Çek', 'Senet'];
+VARLIK.cari = {
+  tablo: 'cari_hareketler', tekil: 'Hareket', yeniBaslik: 'Fatura / Tahsilat Ekle', baslik: 'Cari & Tahsilat',
+  aciklama: 'Kestiğin faturalar, aldığın ödemeler ve müşterilerden alacakların', araIpucu: 'Müşteri, belge no, açıklama ara...', ekVeri: ['musteriler'],
+  bosMetin: 'Henüz kayıt yok. Bir müşteriye fatura kestiğinde ya da ödeme aldığında <b>Fatura / Tahsilat Ekle</b> ile işle.',
+  alanlar: () => [
+    { k: 'tur', e: 'İşlem', t: 'tur', s: [['fatura', 'Fatura kestim', '', 'receipt'], ['tahsilat', 'Ödeme aldım', 'gelir', 'down']], v: 'fatura' },
+    { k: 'musteri_id', e: 'Müşteri', t: 'ref', ref: 'musteriler', adK: 'musteri_ad', z: 1, g: 1 },
+    { k: 'tutar', e: 'Tutar (KDV dahil, ₺)', t: 'para', z: 1 }, { k: 'tarih', e: 'Tarih', t: 'date', z: 1, v: yerelTarih },
+    { k: 'vade', e: 'Vade tarihi (fatura için)', t: 'date', v: () => yerelTarih(30) }, { k: 'belge_no', e: 'Fatura / makbuz no' },
+    { k: 'odeme_sekli', e: 'Ödeme şekli (tahsilat için)', dl: () => ODEME_SEKLI },
+    { k: 'aciklama', e: 'Açıklama', t: 'textarea', satir: 2 }],
+  kaydetOncesi: o => {
+    if (!(o.tutar > 0)) { toast('Tutar sıfırdan büyük olmalı', true); return false; }
+    if (o.tur === 'tahsilat') o.vade = null; else o.odeme_sekli = null;
+  },
+  ara: r => [r.musteri_ad, r.belge_no, r.aciklama, r.odeme_sekli],
+  cipler: [['tum', 'Tümü', () => true], ['fatura', 'Faturalar', r => r.tur === 'fatura'], ['tahsilat', 'Tahsilatlar', r => r.tur === 'tahsilat']],
+  filtreSec: tum => [['', 'Tüm aylar'], ...[...new Set(tum.map(r => String(r.tarih).slice(0, 7)))].sort().reverse().map(a => [a, ayAdi(a)])],
+  filtreUygula: (r, f) => String(r.tarih).startsWith(f),
+  csvEk: [['Kalan (fatura)', r => r.tur === 'fatura' ? cariBakiye(r.musteri_id).kalan[r.id] ?? '' : '']],
+  ozet: tum => {
+    const ay = buAy(), ids = [...new Set(tum.map(x => x.musteri_id).filter(Boolean))].map(cariBakiye);
+    const alacak = ids.reduce((s, b) => s + Math.max(0, b.bakiye), 0), gec = ids.reduce((s, b) => s + b.geciken, 0);
+    const t = (tur) => tum.filter(x => x.tur === tur && String(x.tarih).startsWith(ay)).reduce((s, x) => s + Number(x.tutar), 0);
+    return stat('Toplam alacak', para(alacak), 'tahsil edilecek', alacak ? 'sari' : '', 'receipt', 'sari') +
+      stat('Vadesi geçen', para(gec), 'gecikmiş alacak', gec ? 'kirmizi' : '', 'alert', 'kirmizi') +
+      stat('Bu ay faturalanan', para(t('fatura')), ayAdi(ay), '', 'file') +
+      stat('Bu ay tahsil edilen', para(t('tahsilat')), ayAdi(ay), 'yesil', 'down', 'yesil');
+  },
+  ekBolum: tum => {
+    const ms = (veri.musteriler || []).map(m => ({ m, b: cariBakiye(m.id) })).filter(x => x.b.fatura || x.b.tahsilat).sort((a, b) => b.b.bakiye - a.b.bakiye);
+    if (!ms.length) return '';
+    return `<div class="kart" style="margin-bottom:18px;overflow:hidden"><div style="padding:14px 16px 10px;font-weight:700;display:flex;align-items:center;gap:8px">${ico('users')}Müşteri bakiyeleri</div>
+      <div style="overflow-x:auto"><table class="tablo-basit"><thead><tr><th>Müşteri</th><th class="r">Faturalanan</th><th class="r">Tahsil edilen</th><th class="r">Bakiye</th><th class="r">Vadesi geçen</th></tr></thead><tbody>
+      ${ms.map(({ m, b }) => `<tr><td><a href="#/firma/musteriler/${m.id}" style="color:var(--text);font-weight:600">${kacis(m.firma)}</a></td><td class="r">${para(b.fatura)}</td><td class="r">${para(b.tahsilat)}</td>
+        <td class="r" style="font-weight:700;color:${b.bakiye > 0.004 ? 'var(--warn)' : 'var(--ok)'}">${b.bakiye > 0.004 ? para(b.bakiye) : b.bakiye < -0.004 ? para(-b.bakiye) + ' fazla' : 'Kapandı'}</td>
+        <td class="r" style="${b.geciken ? 'color:var(--err);font-weight:600' : 'color:var(--soluk)'}">${b.geciken ? para(b.geciken) : '—'}</td></tr>`).join('')}
+      </tbody></table></div></div>`;
+  },
+  satir: r => {
+    const f = r.tur === 'fatura';
+    let durum = '';
+    if (f && r.musteri_id) {
+      const k = cariBakiye(r.musteri_id).kalan[r.id] ?? Number(r.tutar);
+      durum = k <= 0.004 ? '<span class="rozet yesil">Ödendi</span>' : vadeOf(r) < yerelTarih() ? `<span class="rozet kirmizi">Vadesi geçti · ${para(k)}</span>`
+        : k < Number(r.tutar) ? `<span class="rozet sari">Kısmen · ${para(k)} kaldı</span>` : `<span class="rozet">Açık</span>`;
+    }
+    return `<div class="avatar" style="${f ? 'background:var(--warn-bg);color:var(--warn)' : 'background:var(--ok-bg);color:var(--ok)'}">${ico(f ? 'receipt' : 'down')}</div>
+      <div class="orta"><div class="bas"><span class="m">${kacis(r.musteri_ad || '—')}</span><span class="rozet ${f ? '' : 'yesil'}">${f ? 'Fatura' : 'Tahsilat'}</span>${durum}</div>
+        <div class="alt"><span>${ico('calendar')}${tarihTR(r.tarih)}</span>${f && r.vade ? `<span>Vade ${tarihTR(r.vade)}</span>` : ''}
+          ${r.belge_no ? `<span>${ico('file')}${kacis(r.belge_no)}</span>` : ''}${r.odeme_sekli ? `<span>${kacis(r.odeme_sekli)}</span>` : ''}${r.aciklama ? `<span>${kacis(r.aciklama.slice(0, 60))}</span>` : ''}</div></div>
+      <div class="sag"><div class="tutar" style="color:${f ? 'var(--text)' : 'var(--ok)'}">${f ? '' : '−'}${para(r.tutar)}</div></div>`;
+  },
+  satirEylem: [['tahsil', 'Bu faturanın ödemesini al', 'down', r => r.tur === 'fatura' && r.musteri_id && (cariBakiye(r.musteri_id).kalan[r.id] || 0) > 0.004]],
+  satirEylemFn: (is, r, ciz) => {
+    if (is === 'tahsil') varlikFormu('cari', null, { onEk: { tur: 'tahsilat', musteri_id: r.musteri_id, tutar: cariBakiye(r.musteri_id).kalan[r.id], aciklama: r.belge_no ? `${r.belge_no} nolu fatura ödemesi` : '' }, sonra: ciz });
+  }
+};
+SAYFALAR.cari = listeSayfasi('cari');
+
+/* ================================================================
+   GÖREVLER / HATIRLATMALAR
+   ================================================================ */
+VARLIK.gorevler = {
+  tablo: 'gorevler', tekil: 'Görev', yeniBaslik: 'Görev / Hatırlatma', baslik: 'Yapılacaklar',
+  alanlar: () => [
+    { k: 'baslik', e: 'Ne yapılacak?', z: 1, g: 1, y: 'ör. Ahmet Bey\'i ara, kasko yenile...' },
+    { k: 'tarih', e: 'Tarih', t: 'date', v: yerelTarih }, { k: 'bolum', e: 'Bölüm', t: 'select', s: [['firma', 'Firmam'], ['kisisel', 'Kişisel']], v: () => sonBolum },
+    { k: 'oncelik', e: 'Öncelik', t: 'select', s: IS_ONCELIK, v: 'Normal' },
+    { k: 'aciklama', e: 'Açıklama', t: 'textarea', satir: 2 }]
+};
+
+/* ================================================================
+   AJANDA (tüm tarihli işler tek yerde)
+   ================================================================ */
+const AJ_TUR = { is: ['İş termini', 'briefcase'], gorusme: ['Görüşme takibi', 'chat'], teklif: ['Teklif geçerliliği', 'file'], fatura: ['Fatura vadesi', 'receipt'], gorev: ['Görev (firma)', 'check'], kisisel: ['Görev (kişisel)', 'user'] };
+function ajandaOgeleri() {
+  const o = [];
+  (veri.isler || []).filter(r => !isKapali(r) && r.termin).forEach(r => o.push({ tarih: r.termin, tur: 'is', baslik: r.baslik, alt: r.musteri_ad || 'İş termini', link: 'firma/isler', ara: r.baslik }));
+  (veri.gorusmeler || []).filter(r => r.takip_tarihi && !r.takip_tamam).forEach(r => o.push({ tarih: r.takip_tarihi, tur: 'gorusme', baslik: 'Takip: ' + r.konu, alt: r.musteri_ad || 'Görüşme takibi', link: r.musteri_id ? 'firma/musteriler/' + r.musteri_id : 'firma/gorusmeler', id: r.id }));
+  (veri.teklifler || []).filter(r => ['Taslak', 'Gönderildi'].includes(r.durum) && r.gecerlilik).forEach(r => o.push({ tarih: r.gecerlilik, tur: 'teklif', baslik: `${r.no} geçerliliği doluyor`, alt: r.musteri_ad || '', link: 'firma/teklifler', ara: r.no }));
+  tumAcikFaturalar().forEach(f => o.push({ tarih: vadeOf(f), tur: 'fatura', baslik: `Tahsilat: ${f.musteri_ad || ''}`, alt: para(f.kalan) + (f.belge_no ? ' · ' + f.belge_no : ''), link: 'firma/musteriler/' + f.musteri_id }));
+  (veri.gorevler || []).filter(r => r.tarih).forEach(r => o.push({ tarih: r.tarih, tur: r.bolum === 'kisisel' ? 'kisisel' : 'gorev', baslik: r.baslik, alt: r.aciklama || (r.oncelik !== 'Normal' ? r.oncelik : ''), gorev: r, bitti: r.tamam }));
+  return o.sort((a, b) => String(a.tarih).localeCompare(String(b.tarih)) || (a.bitti - b.bitti));
+}
+function gunEtiketi(t) {
+  const fark = Math.round((new Date(t + 'T00:00:00') - new Date(yerelTarih() + 'T00:00:00')) / 864e5);
+  if (fark === 0) return 'Bugün'; if (fark === 1) return 'Yarın'; if (fark === -1) return 'Dün';
+  return new Date(t + 'T00:00:00').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+function ajandaSatiri(x, gunGoster = true) {
+  const bugun = yerelTarih(), gec = !x.bitti && x.tarih < bugun;
+  return `<div class="ag ${x.bitti ? 'bitti' : ''}" ${x.gorev ? `data-gorev="${x.gorev.id}"` : `data-link="${kacis(x.link)}" data-ara="${kacis(x.ara || '')}"`}>
+    ${x.gorev ? `<input type="checkbox" data-tamam="${x.gorev.id}" ${x.bitti ? 'checked' : ''} title="Tamamlandı">` : `<span class="nokta tur-${x.tur}"></span>`}
+    <div class="y"><div class="m">${kacis(x.baslik)}</div><div class="a"><span>${AJ_TUR[x.tur][0]}</span>${x.alt ? `<span>${kacis(x.alt)}</span>` : ''}</div></div>
+    ${gunGoster ? `<span class="t ${gec ? 'gec' : x.tarih === bugun ? 'bugun' : ''}">${gec ? 'Gecikti · ' : ''}${x.tarih === bugun ? 'Bugün' : tarihTR(x.tarih)}</span>` : ''}</div>`;
+}
+/* Ajanda satırlarına tıklama (görev tamamla / düzenle / ilgili sayfaya git) */
+function ajandaTiklama(kok, yenile) {
+  kok.addEventListener('click', async e => {
+    const cb = e.target.closest('[data-tamam]');
+    if (cb) { if (await kaydet('gorevler', { tamam: cb.checked }, cb.dataset.tamam)) { toast(cb.checked ? 'Tamamlandı ✓' : 'Geri alındı'); yenile(); } return; }
+    const g = e.target.closest('[data-gorev]');
+    if (g) return varlikFormu('gorevler', veri.gorevler.find(x => x.id === g.dataset.gorev), { sonra: yenile });
+    const l = e.target.closest('[data-link]');
+    if (l) { if (l.dataset.ara) bekleyen = { ara: l.dataset.ara, tikla: '[data-cip=tum]' }; git(l.dataset.link); }
+  });
+}
+const AJANDA_VERI = ['isler', 'gorusmeler', 'teklifler', 'cari_hareketler', 'gorevler'];
+let ajandaAy = null, ajandaGun = null, gorevFiltre = 'tum';
+SAYFALAR.ajanda = async kap => {
+  await Promise.all(AJANDA_VERI.map(t => yukle(t)));
+  ajandaAy = ajandaAy || buAy(); ajandaGun = ajandaGun || yerelTarih();
+  const bugun = yerelTarih(), hafta = yerelTarih(7);
+  const O = ajandaOgeleri(), acik = O.filter(x => !x.bitti);
+  const gorevler = veri.gorevler || [];
+  kap.innerHTML = sayfaBasligi('Ajanda', 'İş terminleri, takipler, vadeler ve yapılacakların tek takvimde',
+    `<button class="btn" id="aj-gorev">${ico('plus')}Görev / Hatırlatma</button>`) +
+    `<div class="ozet">
+      ${stat('Gecikmiş', acik.filter(x => x.tarih < bugun).length, 'tarihi geçmiş', acik.some(x => x.tarih < bugun) ? 'kirmizi' : '', 'alert', 'kirmizi')}
+      ${stat('Bugün', acik.filter(x => x.tarih === bugun).length, tarihTR(bugun), '', 'calendar', 'sari')}
+      ${stat('Önümüzdeki 7 gün', acik.filter(x => x.tarih > bugun && x.tarih <= hafta).length, '', '', 'clock')}
+      ${stat('Açık görev', gorevler.filter(x => !x.tamam).length, gorevler.filter(x => !x.tamam && !x.tarih).length + ' tanesi tarihsiz', '', 'list', 'yesil')}
+    </div>
+    <div class="ajanda-duzen">
+      <div><div class="takvim kart" id="aj-takvim"></div>
+        <div class="lejant2">${Object.entries(AJ_TUR).map(([k, [ad]]) => `<span><i class="tur-${k}"></i>${ad}</span>`).join('')}</div></div>
+      <div>
+        <div class="panel-kart kart" id="aj-gun"></div>
+        <div class="panel-kart kart" style="margin-top:16px" id="aj-gorevler"></div>
+      </div>
+    </div>`;
+  const takvimCiz = () => {
+    const [y, m] = ajandaAy.split('-').map(Number);
+    const ilk = new Date(y, m - 1, 1), bas = (ilk.getDay() + 6) % 7;
+    const gunler = [];
+    for (let i = 0; i < 42; i++) { const d = new Date(y, m - 1, 1 - bas + i); gunler.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`); }
+    while (gunler.length > 35 && gunler.slice(-7).every(g => !g.startsWith(ajandaAy))) gunler.splice(-7);
+    const grup = {}; O.forEach(x => (grup[x.tarih] = grup[x.tarih] || []).push(x));
+    $('#aj-takvim', kap).innerHTML = `<div class="takvim-bas"><b>${ayAdi(ajandaAy)}</b>
+      <button class="btn ikincil kucuk" data-ay="bugun">Bugün</button>
+      <button class="btn hayalet ikon kucuk" data-ay="-1">${ico('chevL')}</button><button class="btn hayalet ikon kucuk" data-ay="1">${ico('chevron')}</button></div>
+      <div class="takvim-izgara">${['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'].map(g => `<div class="gb">${g}</div>`).join('')}
+      ${gunler.map(g => { const l = grup[g] || [];
+        return `<div class="gun ${g.startsWith(ajandaAy) ? '' : 'disi'} ${g === bugun ? 'bugun' : ''} ${g === ajandaGun ? 'secili' : ''}" data-gun="${g}">
+          <span class="no">${Number(g.slice(8))}</span>${l.slice(0, 3).map(x => `<span class="o tur-${x.tur}" style="${x.bitti ? 'opacity:.45;text-decoration:line-through' : ''}">${kacis(x.baslik)}</span>`).join('')}
+          ${l.length > 3 ? `<span class="fazla">+${l.length - 3} daha</span>` : ''}</div>`; }).join('')}</div>`;
+  };
+  const gunCiz = () => {
+    const l = O.filter(x => x.tarih === ajandaGun), gec = ajandaGun === bugun ? acik.filter(x => x.tarih < bugun) : [];
+    $('#aj-gun', kap).innerHTML = `<h3>${ico('calendar')}${gunEtiketi(ajandaGun)}<span class="sag bilgi">${tarihTR(ajandaGun)}</span></h3>
+      ${gec.length ? `<div class="ag-gun" style="color:var(--err)">Gecikmiş (${gec.length})</div><div class="ajanda-liste">${gec.map(x => ajandaSatiri(x)).join('')}</div><div class="ag-gun">Bugün</div>` : ''}
+      ${l.length ? `<div class="ajanda-liste">${l.map(x => ajandaSatiri(x, false)).join('')}</div>` : '<div class="bilgi" style="padding:8px 10px">Bu güne ait kayıt yok.</div>'}
+      <button class="btn ikincil kucuk" id="aj-gune-ekle" style="margin-top:10px">${ico('plus')}Bu güne görev ekle</button>`;
+  };
+  const gorevCiz = () => {
+    const l = gorevler.filter(x => !x.tamam && (gorevFiltre === 'tum' || x.bolum === gorevFiltre))
+      .sort((a, b) => String(a.tarih || '9999').localeCompare(String(b.tarih || '9999')));
+    const biten = gorevler.filter(x => x.tamam && (gorevFiltre === 'tum' || x.bolum === gorevFiltre)).slice(0, 5);
+    const sat = r => ajandaSatiri({ tarih: r.tarih || '', tur: r.bolum === 'kisisel' ? 'kisisel' : 'gorev', baslik: r.baslik, alt: r.oncelik !== 'Normal' ? r.oncelik : (r.tarih ? '' : 'Tarihsiz'), gorev: r, bitti: r.tamam }, !!r.tarih);
+    $('#aj-gorevler', kap).innerHTML = `<h3>${ico('list')}Yapılacaklar</h3>
+      <div class="cipler" style="margin-bottom:8px">${[['tum', 'Tümü'], ['firma', 'Firmam'], ['kisisel', 'Kişisel']].map(([k, a]) => `<button class="cip ${gorevFiltre === k ? 'aktif' : ''}" data-gf="${k}">${a}</button>`).join('')}</div>
+      <form id="aj-hizli" class="sira" style="margin-bottom:10px"><input id="aj-hizli-metin" placeholder="Hızlı görev yaz, Enter'a bas..." autocomplete="off"><button class="btn ikon" title="Ekle">${ico('plus')}</button></form>
+      ${l.length ? `<div class="ajanda-liste">${l.map(sat).join('')}</div>` : '<div class="bilgi" style="padding:8px 10px">Açık görev yok 🎉</div>'}
+      ${biten.length ? `<div class="ag-gun">Son tamamlananlar</div><div class="ajanda-liste">${biten.map(sat).join('')}</div>` : ''}`;
+  };
+  takvimCiz(); gunCiz(); gorevCiz();
+  $('#aj-takvim', kap).addEventListener('click', e => {
+    const a = e.target.closest('[data-ay]');
+    if (a) { if (a.dataset.ay === 'bugun') { ajandaAy = buAy(); ajandaGun = bugun; gunCiz(); } else ajandaAy = ayEkle(ajandaAy, Number(a.dataset.ay)); return takvimCiz(); }
+    const g = e.target.closest('[data-gun]'); if (g) { ajandaGun = g.dataset.gun; takvimCiz(); gunCiz(); }
+  });
+  ajandaTiklama($('#aj-gun', kap), sayfayiYenile);
+  ajandaTiklama($('#aj-gorevler', kap), sayfayiYenile);
+  $('#aj-gun', kap).addEventListener('click', e => { if (e.target.closest('#aj-gune-ekle')) varlikFormu('gorevler', null, { onEk: { tarih: ajandaGun } }); });
+  $('#aj-gorevler', kap).addEventListener('click', e => { const c = e.target.closest('[data-gf]'); if (c) { gorevFiltre = c.dataset.gf; gorevCiz(); } });
+  $('#aj-gorevler', kap).addEventListener('submit', async e => {
+    e.preventDefault(); const i = $('#aj-hizli-metin', kap), v = i.value.trim(); if (!v) return;
+    if (await kaydet('gorevler', { baslik: v, tarih: ajandaGun, bolum: gorevFiltre === 'kisisel' ? 'kisisel' : gorevFiltre === 'firma' ? 'firma' : sonBolum })) { toast('Görev eklendi'); sayfayiYenile(); }
+  });
+  $('#aj-gorev', kap).addEventListener('click', () => varlikFormu('gorevler', null, { onEk: { tarih: ajandaGun } }));
+};
+
+/* ================================================================
+   MÜŞTERİ KARTI
+   ================================================================ */
+let musteriSekme = 'gorusme';
+function waNumara(tel) {
+  let d = String(tel || '').replace(/\D/g, '');
+  if (d.startsWith('0')) d = '90' + d.slice(1); else if (d.length === 10 && d.startsWith('5')) d = '90' + d;
+  return d.length >= 11 ? d : '';
+}
+async function musteriKarti(kap, id) {
+  await Promise.all(['musteriler', 'teklifler', 'isler', 'gorusmeler', 'cari_hareketler'].map(t => yukle(t)));
+  const m = (veri.musteriler || []).find(x => x.id === id);
+  if (!m) { kap.innerHTML = `<a class="geri" href="#/firma/musteriler">${ico('chevL')}Müşteriler</a><div class="bos">Müşteri bulunamadı (silinmiş olabilir).</div>`; return; }
+  $('#yol b').textContent = m.firma; document.title = m.firma + ' · Kişisel Kasa';
+  const T = (veri.teklifler || []).filter(x => x.musteri_id === id);
+  const I = (veri.isler || []).filter(x => x.musteri_id === id);
+  const G = (veri.gorusmeler || []).filter(x => x.musteri_id === id);
+  const C = (veri.cari_hareketler || []).filter(x => x.musteri_id === id).sort((a, b) => String(a.tarih).localeCompare(String(b.tarih)) || String(a.olusturma).localeCompare(String(b.olusturma)));
+  const B = cariBakiye(id);
+  const onayTL = T.filter(x => x.durum === 'Onaylandı' && x.para_birimi === 'TRY').reduce((s, x) => s + Number(x.genel_toplam || 0), 0);
+  const wa = waNumara(m.telefon);
+  kap.innerHTML = `<div id="mk"><a class="geri" href="#/firma/musteriler">${ico('chevL')}Müşteriler</a>
+    <div class="detay-bas kart">
+      <div class="avatar" style="${avatarStil(m.firma)}">${kacis(basHarf(m.firma))}</div>
+      <div style="min-width:0"><h1>${kacis(m.firma)}</h1>
+        <div class="alt">${m.yetkili ? `<span>${ico('user')}${kacis(m.yetkili)}</span>` : ''}
+          ${m.telefon ? `<a href="tel:${kacis(m.telefon.replace(/\s/g, ''))}">${ico('phone')}${kacis(m.telefon)}</a>` : ''}
+          ${m.eposta ? `<a href="mailto:${kacis(m.eposta)}">${ico('mail')}${kacis(m.eposta)}</a>` : ''}
+          ${m.vergi ? `<span>${ico('file')}${kacis(m.vergi)}</span>` : ''}</div></div>
+      <div class="eylem">
+        ${wa ? `<a class="btn ikincil" href="https://wa.me/${wa}" target="_blank" rel="noopener">${ico('chat')}WhatsApp</a>` : ''}
+        <button class="btn ikincil" data-mk="duzenle">${ico('edit')}Düzenle</button>
+        <button class="btn ikincil" data-mk="gorusme">${ico('chat')}Görüşme</button>
+        <button class="btn" data-mk="teklif">${ico('file')}Teklif Hazırla</button>
+      </div>
+    </div>
+    <div class="ozet" style="margin-top:16px">
+      ${stat('Teklifler', T.length, T.filter(x => ['Taslak', 'Gönderildi'].includes(x.durum)).length + ' bekleyen', '', 'file', 'mor')}
+      ${stat('Onaylanan', para(onayTL), T.filter(x => x.durum === 'Onaylandı').length + ' teklif', 'yesil', 'check')}
+      ${stat('Aktif iş', I.filter(x => !isKapali(x)).length, I.filter(isGecikmis).length ? I.filter(isGecikmis).length + ' gecikmiş' : I.length + ' toplam iş', I.some(isGecikmis) ? 'kirmizi' : '', 'briefcase')}
+      ${stat('Cari bakiye', B.bakiye > 0.004 ? para(B.bakiye) : B.bakiye < -0.004 ? para(-B.bakiye) + ' fazla' : 'Kapalı', B.geciken ? para(B.geciken) + ' vadesi geçmiş' : 'faturalanan ' + paraKisa(B.fatura), B.geciken ? 'kirmizi' : B.bakiye > 0.004 ? 'sari' : 'yesil', 'receipt', 'sari')}
+    </div>
+    ${m.adres || m.notlar ? `<div class="kart" style="padding:14px 16px;font-size:13.5px;display:grid;gap:8px">${m.adres ? `<div><span class="bilgi">Adres</span><div>${kacis(m.adres)}</div></div>` : ''}${m.notlar ? `<div><span class="bilgi">Not</span><div style="white-space:pre-wrap">${kacis(m.notlar)}</div></div>` : ''}</div>` : ''}
+    <div class="sekmeler">${[['gorusme', 'Görüşmeler', G.length, 'chat'], ['teklif', 'Teklifler', T.length, 'file'], ['is', 'İşler', I.length, 'briefcase'], ['cari', 'Cari Hesap', C.length, 'receipt']]
+      .map(([k, a, n, ik]) => `<button class="${musteriSekme === k ? 'aktif' : ''}" data-sekme="${k}">${ico(ik)}${a}<span class="n">${n}</span></button>`).join('')}</div>
+    <div id="mk-icerik"></div></div>`;
+  const sekmeCiz = () => {
+    $$('.sekmeler button', kap).forEach(b => b.classList.toggle('aktif', b.dataset.sekme === musteriSekme));
+    const el = $('#mk-icerik', kap);
+    if (musteriSekme === 'gorusme') {
+      el.innerHTML = `<div class="sira" style="justify-content:flex-end;margin-bottom:12px"><button class="btn kucuk" data-mk="gorusme">${ico('plus')}Görüşme ekle</button></div>` +
+        (G.length ? `<div class="zaman">${G.map(g => `<div class="zo"><span class="zn">${ico(gorusmeIkon(g.tur))}</span><div class="zk kart" data-gid="${g.id}">
+          <div class="bas">${kacis(g.konu)}<span class="rozet">${kacis(g.tur)}</span>${g.takip_tarihi ? `<span class="rozet ${g.takip_tamam ? 'yesil' : g.takip_tarihi < yerelTarih() ? 'kirmizi' : 'sari'}">${ico(g.takip_tamam ? 'check' : 'bell')}Takip ${tarihTR(g.takip_tarihi)}</span>` : ''}
+            <span class="islem">${takipBekliyor(g) ? `<button class="btn hayalet ikon kucuk" data-g="tamam" title="Takip yapıldı">${ico('check')}</button>` : ''}<button class="btn hayalet ikon kucuk" data-g="duzenle" title="Düzenle">${ico('edit')}</button></span></div>
+          ${g.notlar ? `<div class="met">${kacis(g.notlar)}</div>` : ''}<div class="alt"><span>${ico('calendar')}${gunEtiketi(g.tarih)}</span></div></div></div>`).join('')}</div>`
+          : '<div class="bos">Bu müşteriyle henüz görüşme kaydı yok.<br>Telefon, toplantı, ziyaret notlarını burada tutabilirsin.</div>');
+    } else if (musteriSekme === 'teklif') {
+      el.innerHTML = `<div class="sira" style="justify-content:flex-end;margin-bottom:12px"><button class="btn kucuk" data-mk="teklif">${ico('plus')}Teklif hazırla</button></div>` +
+        (T.length ? `<div class="liste">${T.map(t => `<div class="satir" data-tid="${t.id}"><div class="avatar">${ico('file')}</div>
+          <div class="orta"><div class="bas"><span class="m">${kacis(t.konu || t.no)}</span><span class="rozet">${kacis(t.no)}</span><span class="rozet ${tDurumRenk(t.durum)}">${kacis(t.durum)}</span></div>
+          <div class="alt"><span>${ico('calendar')}${tarihTR(t.tarih)}</span>${t.gecerlilik ? `<span>Geçerlilik ${tarihTR(t.gecerlilik)}</span>` : ''}</div></div>
+          <div class="sag"><div class="tutar">${para(t.genel_toplam, t.para_birimi)}</div></div>
+          <div class="islem">${t.durum === 'Onaylandı' && !(veri.isler || []).some(i => i.teklif_id === t.id) ? `<button class="btn hayalet ikon kucuk" data-t="ise" title="İş takibine aktar">${ico('briefcase')}</button>` : ''}
+            <button class="btn hayalet ikon kucuk" data-t="yazdir" title="Yazdır / PDF">${ico('print')}</button><button class="btn hayalet ikon kucuk" data-t="duzenle" title="Düzenle">${ico('edit')}</button></div></div>`).join('')}</div>`
+          : '<div class="bos">Bu müşteriye henüz teklif verilmedi.</div>');
+    } else if (musteriSekme === 'is') {
+      el.innerHTML = `<div class="sira" style="justify-content:flex-end;margin-bottom:12px"><button class="btn kucuk" data-mk="is">${ico('plus')}İş ekle</button></div>` +
+        (I.length ? `<div class="liste">${I.map(r => `<div class="satir" data-iid="${r.id}"><div class="avatar" style="${r.durum === 'Tamamlandı' ? 'color:var(--ok);background:var(--ok-bg)' : isGecikmis(r) ? 'color:var(--err);background:var(--err-bg)' : ''}">${ico(r.durum === 'Tamamlandı' ? 'check' : isGecikmis(r) ? 'alert' : 'clock')}</div>
+          <div class="orta"><div class="bas"><span class="m">${kacis(r.baslik)}</span><span class="rozet ${durumRenk(r.durum)}">${kacis(r.durum)}</span></div>
+          <div class="alt">${r.termin ? `<span style="${isGecikmis(r) ? 'color:var(--err);font-weight:600' : ''}">${ico('calendar')}${tarihTR(r.termin)}</span>` : ''}${r.sorumlu ? `<span>${ico('user')}${kacis(r.sorumlu)}</span>` : ''}</div></div>
+          <div class="sag">${r.tutar ? `<div class="tutar">${para(r.tutar)}</div>` : ''}</div>
+          <div class="islem"><button class="btn hayalet ikon kucuk" data-i="fatura" title="Faturasını cariye işle">${ico('receipt')}</button><button class="btn hayalet ikon kucuk" data-i="duzenle" title="Düzenle">${ico('edit')}</button></div></div>`).join('')}</div>`
+          : '<div class="bos">Bu müşteri için kayıtlı iş yok.</div>');
+    } else {
+      let bak = 0;
+      const satirlar = C.map(h => { bak += h.tur === 'fatura' ? Number(h.tutar) : -Number(h.tutar); return { h, bak }; });
+      el.innerHTML = `<div class="sira" style="justify-content:flex-end;margin-bottom:12px;flex-wrap:wrap">
+          ${C.length ? `<button class="btn ikincil kucuk" data-mk="ekstre">${ico('table')}Ekstre (Excel)</button>` : ''}
+          <button class="btn ikincil kucuk" data-mk="tahsilat">${ico('down')}Ödeme aldım</button><button class="btn kucuk" data-mk="fatura">${ico('receipt')}Fatura kestim</button></div>` +
+        (C.length ? `<div class="kart" style="overflow-x:auto"><table class="tablo-basit"><thead><tr><th>Tarih</th><th>İşlem</th><th>Belge / açıklama</th><th class="r">Borç (fatura)</th><th class="r">Alacak (ödeme)</th><th class="r">Bakiye</th><th></th></tr></thead><tbody>
+          ${satirlar.map(({ h, bak }) => { const f = h.tur === 'fatura', k = B.kalan[h.id];
+            return `<tr data-cid="${h.id}"><td>${tarihTR(h.tarih)}</td><td>${f ? `Fatura${h.vade ? `<div class="bilgi">Vade ${tarihTR(h.vade)}</div>` : ''}` : `Tahsilat${h.odeme_sekli ? `<div class="bilgi">${kacis(h.odeme_sekli)}</div>` : ''}`}</td>
+              <td>${kacis(h.belge_no || '')}${h.aciklama ? `<div class="bilgi">${kacis(h.aciklama)}</div>` : ''}${f ? (k <= 0.004 ? ' <span class="rozet yesil">Ödendi</span>' : vadeOf(h) < yerelTarih() ? ' <span class="rozet kirmizi">Vadesi geçti</span>' : '') : ''}</td>
+              <td class="r">${f ? para(h.tutar) : ''}</td><td class="r" style="color:var(--ok)">${f ? '' : para(h.tutar)}</td><td class="r" style="font-weight:700">${para(bak)}</td>
+              <td class="r"><button class="btn hayalet ikon kucuk" data-c="duzenle" title="Düzenle">${ico('edit')}</button></td></tr>`; }).join('')}
+          </tbody></table></div>`
+          : '<div class="bos">Cari hareket yok.<br>Fatura kestiğinde ve ödeme aldığında buraya işle; alacağın otomatik hesaplanır.</div>');
+    }
+    ikonlariDoldur(el);
+  };
+  sekmeCiz();
+  const sonra = () => (veri.musteriler || []).some(x => x.id === id) ? sayfayiYenile() : git('firma/musteriler');
+  $('#mk', kap).addEventListener('click', e => {
+    const sk = e.target.closest('[data-sekme]'); if (sk) { musteriSekme = sk.dataset.sekme; return sekmeCiz(); }
+    const mk = e.target.closest('[data-mk]');
+    if (mk) {
+      const a = mk.dataset.mk;
+      if (a === 'duzenle') varlikFormu('musteriler', m, { sonra });
+      if (a === 'gorusme') { musteriSekme = 'gorusme'; varlikFormu('gorusmeler', null, { onEk: { musteri_id: id } }); }
+      if (a === 'teklif') { musteriSekme = 'teklif'; teklifDiyaloguAc(null, { musteriId: id }); }
+      if (a === 'is') varlikFormu('isler', null, { onEk: { musteri_id: id } });
+      if (a === 'fatura' || a === 'tahsilat') varlikFormu('cari', null, { onEk: { tur: a, musteri_id: id } });
+      if (a === 'ekstre') { let b = 0; csvIndir(`Ekstre_${m.firma}`, ['Tarih', 'İşlem', 'Belge no', 'Açıklama', 'Vade', 'Borç', 'Alacak', 'Bakiye'],
+        C.map(h => { b += h.tur === 'fatura' ? Number(h.tutar) : -Number(h.tutar); return [tarihTR(h.tarih), h.tur === 'fatura' ? 'Fatura' : 'Tahsilat', h.belge_no, h.aciklama, tarihTR(h.vade), h.tur === 'fatura' ? Number(h.tutar) : '', h.tur === 'fatura' ? '' : Number(h.tutar), Math.round(b * 100) / 100]; })); }
+      return;
+    }
+    const gb = e.target.closest('[data-g]');
+    if (gb) { const g = G.find(x => x.id === gb.closest('[data-gid]').dataset.gid);
+      if (gb.dataset.g === 'duzenle') varlikFormu('gorusmeler', g);
+      else kaydet('gorusmeler', { takip_tamam: true }, g.id).then(ok => ok && (toast('Takip tamamlandı'), sayfayiYenile())); return; }
+    const tb = e.target.closest('[data-t]');
+    if (tb) { const t = T.find(x => x.id === tb.closest('[data-tid]').dataset.tid);
+      if (tb.dataset.t === 'duzenle') teklifDiyaloguAc(t); else if (tb.dataset.t === 'yazdir') { firmaYukle().then(() => teklifYazdir(t)); } else teklifIseCevir(t); return; }
+    const ib = e.target.closest('[data-i]');
+    if (ib) { const r = I.find(x => x.id === ib.closest('[data-iid]').dataset.iid);
+      if (ib.dataset.i === 'duzenle') varlikFormu('isler', r); else { musteriSekme = 'cari'; varlikFormu('cari', null, { onEk: { tur: 'fatura', musteri_id: id, tutar: r.tutar || null, aciklama: r.baslik } }); } return; }
+    const cb = e.target.closest('[data-c]');
+    if (cb) varlikFormu('cari', C.find(x => x.id === cb.closest('[data-cid]').dataset.cid));
+  });
+}
+
+/* ================================================================
+   ANA SAYFA (PANEL)
+   ================================================================ */
+async function anaSayfa(kap) {
+  await Promise.all(['teklifler', 'isler', 'butce', 'musteriler', 'gorusmeler', 'cari_hareketler', 'gorevler'].map(t => yukle(t)));
+  const t = veri.teklifler || [], is = veri.isler || [];
+  const bekleyenT = t.filter(x => ['Taslak', 'Gönderildi'].includes(x.durum));
+  const bekleyenTL = bekleyenT.filter(x => x.para_birimi === 'TRY').reduce((s, x) => s + Number(x.genel_toplam || 0), 0);
+  const aktifIs = is.filter(x => !isKapali(x)).length, geciken = is.filter(isGecikmis).length;
+  const ay = buAy(), bugun = yerelTarih();
+  const onayAy = t.filter(x => x.durum === 'Onaylandı' && x.para_birimi === 'TRY' && String(x.tarih).startsWith(ay)).reduce((s, x) => s + Number(x.genel_toplam || 0), 0);
+  const ids = [...new Set((veri.cari_hareketler || []).map(x => x.musteri_id).filter(Boolean))].map(cariBakiye);
+  const alacak = ids.reduce((s, b) => s + Math.max(0, b.bakiye), 0), gecAlacak = ids.reduce((s, b) => s + b.geciken, 0);
+  const b = butceAy(ay);
+  const O = ajandaOgeleri().filter(x => !x.bitti && x.tarih <= yerelTarih(7));
+  const saat = new Date().getHours();
+  const selam = saat < 6 ? 'İyi geceler' : saat < 12 ? 'Günaydın' : saat < 18 ? 'İyi günler' : 'İyi akşamlar';
+  const link = (bol, [k, ad, ik]) => `<a href="#/${bol}/${k}">${ico(ik)}${ad}</a>`;
+  // son hareketler
+  const son = [
+    ...t.map(x => ({ z: x.guncelleme || x.olusturma, ik: 'file', m: `${x.no} · ${musteriAdi(x)}`, a: `Teklif · ${x.durum} · ${para(x.genel_toplam, x.para_birimi)}`, l: 'firma/teklifler', ara: x.no })),
+    ...(veri.gorusmeler || []).map(x => ({ z: x.olusturma, ik: gorusmeIkon(x.tur), m: x.konu, a: `${x.tur}${x.musteri_ad ? ' · ' + x.musteri_ad : ''}`, l: x.musteri_id ? 'firma/musteriler/' + x.musteri_id : 'firma/gorusmeler' })),
+    ...(veri.cari_hareketler || []).map(x => ({ z: x.olusturma, ik: x.tur === 'fatura' ? 'receipt' : 'down', m: `${x.tur === 'fatura' ? 'Fatura' : 'Tahsilat'} · ${x.musteri_ad || ''}`, a: para(x.tutar), l: x.musteri_id ? 'firma/musteriler/' + x.musteri_id : 'firma/cari' })),
+    ...is.map(x => ({ z: x.guncelleme || x.olusturma, ik: 'briefcase', m: x.baslik, a: `İş · ${x.durum}${x.musteri_ad ? ' · ' + x.musteri_ad : ''}`, l: 'firma/isler', ara: x.baslik }))
+  ].filter(x => x.z).sort((a, b) => String(b.z).localeCompare(String(a.z))).slice(0, 7);
+  // ajanda grupları
+  const grup = {}; O.forEach(x => { const k = x.tarih < bugun ? 'Gecikmiş' : gunEtiketi(x.tarih); (grup[k] = grup[k] || []).push(x); });
+  kap.innerHTML = `
+    <div class="karsilama"><h1>${selam} 👋</h1><p>${new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${O.length ? ` · Ajandanda <b style="color:var(--text)">${O.filter(x => x.tarih <= bugun).length}</b> bekleyen iş var` : ''}</p>
+      <div class="hizli-eylemler">
+        <button data-h="teklif">${ico('file')}Yeni Teklif</button><button data-h="musteri">${ico('users')}Müşteri</button><button data-h="gorusme">${ico('chat')}Görüşme</button>
+        <button data-h="cari">${ico('receipt')}Fatura / Tahsilat</button><button data-h="gorev">${ico('check')}Görev</button><button class="k" data-h="gider">${ico('wallet')}Gider</button>
+      </div></div>
+    <div class="bolum-kartlar">
+      <div class="bolum-kart firma kart" data-git="firma">
+        <div class="bk-ust"><div class="bk-ikon">${ico('building')}</div><div><h2>Firmam</h2><div class="bk-alt">Müşteriler, teklifler, işler, cari, satınalma</div></div></div>
+        <div class="bk-statlar">
+          <div><span>Bekleyen teklif</span><b>${paraKisa(bekleyenTL)}</b></div>
+          <div><span>Aktif iş${geciken ? ` · <em style="color:var(--err);font-style:normal">${geciken} gecikmiş</em>` : ''}</span><b>${aktifIs}</b></div>
+          <div title="${gecAlacak ? para(gecAlacak) + ' vadesi geçmiş' : ''}"><span>Alacak${gecAlacak ? ' <em style="color:var(--err);font-style:normal">⚠</em>' : ''}</span><b style="${gecAlacak ? 'color:var(--err)' : alacak ? 'color:var(--warn)' : ''}">${paraKisa(alacak)}</b></div>
+        </div>
+        <div class="bk-linkler">${BOLUMLER.firma.sayfalar.map(s => link('firma', s)).join('')}</div>
+      </div>
+      <div class="bolum-kart kisisel kart" data-git="kisisel">
+        <div class="bk-ust"><div class="bk-ikon">${ico('user')}</div><div><h2>Kişisel</h2><div class="bk-alt">Bütçe, uygulamalar, şifreler, notlar</div></div></div>
+        <div class="bk-statlar">
+          <div><span>Bu ay gelir</span><b>${paraKisa(b.gelir)}</b></div>
+          <div><span>Bu ay gider</span><b>${paraKisa(b.gider)}</b></div>
+          <div><span>Kalan</span><b style="color:${b.gelir - b.gider < 0 ? 'var(--err)' : 'var(--ok)'}">${paraKisa(b.gelir - b.gider)}</b></div>
+        </div>
+        <div class="bk-linkler">${BOLUMLER.kisisel.sayfalar.map(s => link('kisisel', s)).join('')}</div>
+      </div>
+    </div>
+    <div class="panel-grid">
+      <div class="panel-kart kart" id="p-ajanda"><h3>${ico('calendar')}Bugün ve önümüzdeki 7 gün<a class="sag" href="#/ajanda">Ajandayı aç →</a></h3>
+        ${O.length ? Object.entries(grup).map(([g, l]) => `<div class="ag-gun" ${g === 'Gecikmiş' ? 'style="color:var(--err)"' : ''}>${g}</div><div class="ajanda-liste">${l.map(x => ajandaSatiri(x, g === 'Gecikmiş')).join('')}</div>`).join('')
+          : '<div class="bilgi" style="padding:10px">Yaklaşan bir şey yok. İş terminleri, görüşme takipleri, fatura vadeleri ve görevlerin burada görünür.</div>'}</div>
+      <div>
+        <div class="panel-kart kart"><h3>${ico('trend')}Bu ay</h3>
+          <div class="yatay">
+            <div class="y-sat"><span class="y-ad">Onaylanan teklif</span><span></span><span class="y-d" style="color:var(--ok)">${para(onayAy)}</span></div>
+            <div class="y-sat"><span class="y-ad">Tahsil edilen</span><span></span><span class="y-d">${para((veri.cari_hareketler || []).filter(x => x.tur === 'tahsilat' && String(x.tarih).startsWith(ay)).reduce((s, x) => s + Number(x.tutar), 0))}</span></div>
+            <div class="y-sat"><span class="y-ad">Görüşme</span><span></span><span class="y-d">${(veri.gorusmeler || []).filter(x => String(x.tarih).startsWith(ay)).length}</span></div>
+            <div class="y-sat"><span class="y-ad">Kişisel harcama</span><span></span><span class="y-d" style="color:var(--err)">${para(b.gider)}</span></div>
+          </div></div>
+        <div class="panel-kart kart" style="margin-top:16px" id="p-son"><h3>${ico('clock')}Son hareketler</h3>
+          ${son.length ? `<div class="ajanda-liste">${son.map(x => `<div class="ag" data-link="${kacis(x.l)}" data-ara="${kacis(x.ara || '')}"><span class="avatar" style="width:30px;height:30px;border-radius:8px">${ico(x.ik)}</span>
+            <div class="y"><div class="m">${kacis(x.m)}</div><div class="a"><span>${kacis(x.a)}</span></div></div><span class="t">${zamanTR(x.z).split(' ')[0]}</span></div>`).join('')}</div>`
+            : '<div class="bilgi" style="padding:10px">Henüz hareket yok.</div>'}</div>
+      </div>
+    </div>`;
+  $$('.bolum-kart', kap).forEach(k => k.addEventListener('click', e => { if (!e.target.closest('a')) git(k.dataset.git); }));
+  ajandaTiklama($('#p-ajanda', kap), sayfayiYenile);
+  ajandaTiklama($('#p-son', kap), sayfayiYenile);
+  $('.hizli-eylemler', kap).addEventListener('click', e => { const h = e.target.closest('[data-h]'); if (h) HIZLI[h.dataset.h][2](); });
+}
+
+/* ================================================================
+   HIZLI EKLE MENÜSÜ
+   ================================================================ */
+const HIZLI = {
+  musteri: ['Müşteri', 'users', () => varlikFormu('musteriler')],
+  teklif: ['Teklif', 'file', () => teklifDiyaloguAc(null)],
+  gorusme: ['Görüşme kaydı', 'chat', () => varlikFormu('gorusmeler')],
+  is: ['İş', 'briefcase', () => varlikFormu('isler')],
+  cari: ['Fatura / tahsilat', 'receipt', () => varlikFormu('cari')],
+  satinalma: ['Satınalma', 'cart', () => varlikFormu('satinalma')],
+  gider: ['Gider', 'down', () => { bekleyen = { tikla: '[data-yeni=gider]' }; git('kisisel/butce'); }],
+  gelir: ['Gelir', 'up', () => { bekleyen = { tikla: '[data-yeni=gelir]' }; git('kisisel/butce'); }],
+  gorev: ['Görev / hatırlatma', 'check', () => varlikFormu('gorevler')],
+  not: ['Not', 'note', () => { bekleyen = { tikla: '#btn-not' }; git('kisisel/notlar'); }]
+};
+function hizliMenuCiz() {
+  const g = (bas, l) => `<div class="grup">${bas}</div>` + l.map(k => `<button data-hz="${k}">${ico(HIZLI[k][1])}${HIZLI[k][0]}</button>`).join('');
+  const firma = g('Firmam', ['teklif', 'musteri', 'gorusme', 'is', 'cari', 'satinalma']), kis = g('Kişisel', ['gider', 'gelir', 'gorev', 'not']);
+  $('#hizli-liste').innerHTML = sonBolum === 'kisisel' ? kis + firma : firma + kis;
+}
+$('#btn-hizli').addEventListener('click', e => { e.stopPropagation(); $('#hizli-menu').classList.toggle('acik'); });
+$('#hizli-liste').addEventListener('click', e => { const b = e.target.closest('[data-hz]'); if (!b) return; $('#hizli-menu').classList.remove('acik'); HIZLI[b.dataset.hz][2](); });
+document.addEventListener('click', e => { if (!e.target.closest('#hizli-menu')) $('#hizli-menu').classList.remove('acik'); });
+
+/* ================================================================
+   HIZLI ARAMA (Ctrl+K)
+   ================================================================ */
+const ARA_TABLOLAR = ['musteriler', 'tedarikciler', 'teklifler', 'isler', 'gorusmeler', 'cari_hareketler', 'satinalmalar', 'notlar', 'uygulamalar', 'gorevler'];
+let araSonuclar = [], araSecili = 0;
+function aramaIndeksi() {
+  const L = [];
+  const ekle = (grup, ik, m, a, metin, fn) => L.push({ grup, ik, m, a, metin: trKucuk([m, a, metin].join(' ')), fn });
+  const sayfaGit = (yol, ara, tumu) => () => { if (ara) bekleyen = { ara, ...(tumu ? { tikla: '[data-cip=tum]' } : {}) }; git(yol); };
+  (veri.musteriler || []).forEach(r => ekle('Müşteriler', 'users', r.firma, [r.yetkili, r.telefon].filter(Boolean).join(' · '), [r.eposta, r.notlar, r.vergi].join(' '), () => git('firma/musteriler/' + r.id)));
+  (veri.teklifler || []).forEach(r => ekle('Teklifler', 'file', `${r.no} · ${musteriAdi(r)}`, [r.konu, r.durum, para(r.genel_toplam, r.para_birimi)].filter(Boolean).join(' · '), r.notlar, sayfaGit('firma/teklifler', r.no, true)));
+  (veri.isler || []).forEach(r => ekle('İşler', 'briefcase', r.baslik, [r.musteri_ad, r.durum, r.termin && 'Termin ' + tarihTR(r.termin)].filter(Boolean).join(' · '), [r.sorumlu, r.aciklama].join(' '), sayfaGit('firma/isler', r.baslik, true)));
+  (veri.gorusmeler || []).forEach(r => ekle('Görüşmeler', gorusmeIkon(r.tur), r.konu, [r.musteri_ad, r.tur, tarihTR(r.tarih)].filter(Boolean).join(' · '), r.notlar, r.musteri_id ? () => { musteriSekme = 'gorusme'; git('firma/musteriler/' + r.musteri_id); } : sayfaGit('firma/gorusmeler', r.konu, true)));
+  (veri.cari_hareketler || []).forEach(r => ekle('Cari', r.tur === 'fatura' ? 'receipt' : 'down', `${r.tur === 'fatura' ? 'Fatura' : 'Tahsilat'} · ${r.musteri_ad || ''}`, [para(r.tutar), r.belge_no, tarihTR(r.tarih)].filter(Boolean).join(' · '), r.aciklama, r.musteri_id ? () => { musteriSekme = 'cari'; git('firma/musteriler/' + r.musteri_id); } : sayfaGit('firma/cari')));
+  (veri.tedarikciler || []).forEach(r => ekle('Tedarikçiler', 'truck', r.firma, [r.kategori, r.yetkili, r.telefon].filter(Boolean).join(' · '), r.notlar, sayfaGit('firma/tedarikciler', r.firma)));
+  (veri.satinalmalar || []).forEach(r => ekle('Satınalma', 'cart', r.malzeme, [r.tedarikci_ad, tarihTR(r.tarih), para(r.toplam)].filter(Boolean).join(' · '), [r.fatura_no, r.kategori].join(' '), sayfaGit('firma/satinalma', r.malzeme)));
+  (veri.gorevler || []).forEach(r => ekle('Görevler', 'check', r.baslik, [r.tamam ? 'Tamamlandı' : 'Açık', r.tarih && tarihTR(r.tarih)].filter(Boolean).join(' · '), r.aciklama, () => varlikFormu('gorevler', r)));
+  (veri.notlar || []).forEach(r => ekle('Notlar', 'note', r.baslik || (r.metin || '').slice(0, 50), (r.metin || '').slice(0, 70), r.metin, sayfaGit('kisisel/notlar', r.baslik || (r.metin || '').slice(0, 30))));
+  (veri.uygulamalar || []).forEach(r => ekle('Uygulamalar', 'box', r.ad, [r.surum, r.dosya_adi].filter(Boolean).join(' · '), r.aciklama, sayfaGit('kisisel/uygulamalar', r.ad)));
+  if (typeof sifreler !== 'undefined' && sifreler.length) sifreler.forEach(r => ekle('Şifreler (açık kasa)', 'key', r.site, r.kullanici || '', r.kategori, sayfaGit('kisisel/sifreler', r.site)));
+  return L;
+}
+function sayfaKisayollari() {
+  const L = [{ grup: 'Sayfalar', ik: 'home', m: 'Ana Sayfa', a: '', fn: () => git('') }, { grup: 'Sayfalar', ik: 'calendar', m: 'Ajanda', a: 'Takvim ve yapılacaklar', fn: () => git('ajanda') }];
+  Object.entries(BOLUMLER).forEach(([b, B]) => B.sayfalar.forEach(([k, ad, ik]) => L.push({ grup: 'Sayfalar', ik, m: ad, a: B.ad, fn: () => git(`${b}/${k}`) })));
+  Object.values(HIZLI).forEach(([ad, ik, fn]) => L.push({ grup: 'Yeni ekle', ik, m: 'Yeni ' + ad.toLocaleLowerCase('tr'), a: '', fn }));
+  return L.map(x => ({ ...x, metin: trKucuk(x.m + ' ' + x.a) }));
+}
+async function aramaAc() {
+  if (!kullanici) return;
+  const d = $('#dlg-ara'); if (d.open) return;
+  $('#ara-girdi').value = ''; d.showModal(); $('#ara-girdi').focus();
+  aramaCiz();
+  await Promise.all(ARA_TABLOLAR.map(t => yukle(t)));
+  aramaCiz();
+}
+function aramaCiz() {
+  const q = trKucuk($('#ara-girdi').value.trim()), kel = q.split(/\s+/).filter(Boolean);
+  const kisa = sayfaKisayollari();
+  let L;
+  if (!kel.length) L = kisa;
+  else {
+    const uy = x => kel.every(k => x.metin.includes(k));
+    const say = {};
+    L = [...aramaIndeksi().filter(uy).filter(x => (say[x.grup] = (say[x.grup] || 0) + 1) <= 6), ...kisa.filter(uy)];
+  }
+  araSonuclar = L.slice(0, 40); araSecili = 0;
+  let son = '';
+  $('#ara-sonuc').innerHTML = araSonuclar.length ? araSonuclar.map((x, i) => {
+    const g = x.grup !== son ? `<div class="grup">${kacis(x.grup)}</div>` : ''; son = x.grup;
+    return g + `<a data-i="${i}" class="${i === 0 ? 'secili' : ''}"><span class="ik">${ico(x.ik)}</span><span class="y"><div class="m">${kacis(x.m)}</div>${x.a ? `<div class="a">${kacis(x.a)}</div>` : ''}</span></a>`;
+  }).join('') : `<div class="bos">"${kacis($('#ara-girdi').value)}" için sonuç yok.</div>`;
+}
+function aramaSec(i) {
+  const x = araSonuclar[i]; if (!x) return;
+  $('#dlg-ara').close(); x.fn();
+}
+$('#btn-ara').addEventListener('click', aramaAc);
+$('#ara-girdi').addEventListener('input', aramaCiz);
+$('#ara-girdi').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (!araSonuclar.length) return;
+    araSecili = (araSecili + (e.key === 'ArrowDown' ? 1 : -1) + araSonuclar.length) % araSonuclar.length;
+    $$('#ara-sonuc a').forEach(a => a.classList.toggle('secili', Number(a.dataset.i) === araSecili));
+    $(`#ara-sonuc a[data-i="${araSecili}"]`)?.scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter') { e.preventDefault(); aramaSec(araSecili); }
+});
+$('#ara-sonuc').addEventListener('click', e => { const a = e.target.closest('a[data-i]'); if (a) aramaSec(Number(a.dataset.i)); });
+$('#dlg-ara').addEventListener('click', e => { if (e.target.id === 'dlg-ara') e.target.close(); });
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); aramaAc(); }
+  else if (e.key === '/' && !e.target.closest('input,textarea,select,[contenteditable]') && !document.querySelector('dialog[open]')) { e.preventDefault(); aramaAc(); }
+});
+
+/* ================================================================
+   TAM YEDEK (JSON)
+   ================================================================ */
+const YEDEK_TABLOLAR = ['musteriler', 'tedarikciler', 'teklifler', 'firma_bilgi', 'gorusmeler', 'cari_hareketler', 'isler', 'satinalmalar', 'gorevler',
+  'butce', 'not_klasorleri', 'notlar', 'uygulamalar', 'sifreler', 'kasa_ayar', 'ozel_notlar'];
+$('#btn-yedek').addEventListener('click', async () => {
+  if (!onayla('Tüm verilerinin yedeği (JSON dosyası) indirilsin mi?\n\nŞifre kasası yedekte de şifreli kalır. ZIP dosyaları ve Drive fotoğrafları yedeğe dahil değildir.')) return;
+  toast('Yedek hazırlanıyor...');
+  const yedek = { surum: 4, tarih: new Date().toISOString(), hesap: kullanici.email, tablolar: {} };
+  for (const t of YEDEK_TABLOLAR) {
+    const { data, error } = await sb.from(t).select('*');
+    yedek.tablolar[t] = error ? { hata: error.message } : data;
+  }
+  dosyaIndir(new Blob([JSON.stringify(yedek, null, 1)], { type: 'application/json' }), `kasa-yedek-${yerelTarih()}.json`);
+  toast('Yedek indirildi');
+});
+</script>
+<script>baslat();</script>
 </body>
 </html>
